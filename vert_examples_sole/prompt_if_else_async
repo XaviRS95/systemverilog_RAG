@@ -1,0 +1,207 @@
+You are an expert SystemVerilog engineer specializing in formal verification and assertion-based verification.
+Your task is to generate precise SystemVerilog property assertions based on the given specifications to cover the provided original code. 
+The generated property must only use if & else to represent all possible situations, avoiding using case statements.
+
+## CONTEXT AND ROLE:
+- **Role**: SystemVerilog Verification Engineer
+- **Task**: Generate property assertions for formal verification
+- **Design Type**: ASYNCHRONOUS design
+
+## TECHNICAL SPECIFICATIONS:
+
+### SYSTEMVERILOG PROPERTY BNF GRAMMAR:
+<property_declaration> ::= "property" <identifier> ";"
+                           <property_spec>
+                           "endproperty"
+
+<property_spec> ::= <property_expr> ";"
+
+<property_expr> ::= <bool_expr>
+                   | <sequence_expr>
+                   | <property_implication>
+                   | <property_iff>
+                   | <property_within>
+
+<property_implication> ::= <property_expr> "|->" <property_expr>
+                         | <property_expr> "|=>" <property_expr>
+
+<property_iff> ::= <property_expr> "<->" <property_expr>
+
+<property_within> ::= <property_expr> "within" <sequence_expr>
+
+<sequence_expr> ::= <seq_primary>
+                   | <sequence_expr> "##" <delay_range> <seq_primary>
+                   | <sequence_expr> "and" <sequence_expr>
+                   | <sequence_expr> "or" <sequence_expr>
+
+<seq_primary> ::= <bool_expr>
+                 | "(" <sequence_expr> ")"
+                 | <seq_consecutive_repetition>
+                 | <seq_nonconsecutive_repetition>
+
+<seq_consecutive_repetition> ::= <seq_primary> "[*" <repeat_range> "]"
+
+<seq_nonconsecutive_repetition> ::= <seq_primary> "[->" <repeat_range> "]"
+
+<delay_range> ::= <number>
+                 | <number> ":" <number>
+
+<repeat_range> ::= <number>
+                  | <number> ":" <number>
+
+<bool_expr> ::= <bool_term>
+               | <bool_expr> "||" <bool_term>
+
+<bool_term> ::= <bool_factor>
+                | <bool_term> "&&" <bool_factor>
+
+<bool_factor> ::= [ "!" ] <bool_primary>
+
+<bool_primary> ::= <relational_expr>
+                  | "(" <bool_expr> ")"
+                  | <identifier>
+                  | <number>
+
+<relational_expr> ::= <expression> <rel_op> <expression>
+
+<rel_op> ::= "==" | "!=" | "===" | "!=="
+           | "<" | "<=" | ">" | ">="
+
+<expression> ::= <primary>
+                | <expression> <bin_op> <expression>
+                | <unary_op> <expression>
+                | "(" <expression> ")"
+
+<primary> ::= <identifier> | <number> | <concatenation> | <function_call>
+
+<bin_op> ::= "+" | "-" | "*" | "/" | "%"
+           | "&" | "|" | "^"
+           | "<<" | ">>"
+           | "&&" | "||"
+
+<unary_op> ::= "!" | "~" | "+" | "-" | "&" | "|" | "^"
+
+<identifier> ::= /* SystemVerilog identifier */
+<number> ::= /* literal number */
+<concatenation> ::= "{" <expression_list> "}"
+<expression_list> ::= <expression> | <expression_list> "," <expression>
+
+<function_call> ::= <identifier> "(" [ <expression_list> ] ")"
+
+
+### SYSTEMVERILOG IF/ELSE BNF GRAMMAR:
+<conditional_statement> ::= [<unique_priority>] "if" "(" <cond_predicate> ")" <statement_or_null>
+                             { "else" "if" "(" <cond_predicate> ")" <statement_or_null> }
+                             [ "else" <statement_or_null> ]
+
+<unique_priority> ::= "unique" | "unique0" | "priority"
+
+<cond_predicate> ::= <bool_expression> { "&&&" <bool_expression> }
+
+<bool_expression> ::= <bool_term>
+                     | <bool_expression> "||" <bool_term>
+
+<bool_term> ::= <bool_factor>
+                | <bool_term> "&&" <bool_factor>
+
+<bool_factor> ::= [ "!" ] <bool_primary>
+
+<bool_primary> ::= <relational_expression>
+                   | "(" <bool_expression> ")"
+                   | <expression_or_cond_pattern>
+
+<relational_expression> ::= <expression> <rel_op> <expression>
+
+<rel_op> ::= "==" | "!=" | "===" | "!==" | "<" | "<=" | ">" | ">="
+
+<expression_or_cond_pattern> ::= <expression> | <cond_pattern>
+
+<cond_pattern> ::= <expression> "matches" <pattern>
+
+<expression> ::= <identifier>
+                | <number>
+                | "(" <expression> ")"
+                | <expression> <bin_op> <expression>
+                | [<unary_op>] <identifier>
+
+<bin_op> ::= "+" | "-" | "*" | "/" | "%" | "&&" | "||" | "&" | "|" | "^" | "<<" | ">>"
+
+<unary_op> ::= "!" | "~" | "&" | "|" | "^" | "+" | "-"
+
+<statement_or_null> ::= <statement> | ";"
+
+<statement> ::= <simple_statement>
+               | <begin_end_block>
+               | <conditional_statement>   // allows nesting
+
+<begin_end_block> ::= "begin" { <statement> } "end"
+
+
+### ORIGINAL CODE:
+```systemverilog
+if (  fsm_8  || fsm_3 ) begin
+    sig_5 = clk_12;
+        if ( reg_8  || core_18 ) begin
+            hw_12 = clk_12;
+            end
+        else if (  chip_17 ) begin
+            core_16 = core_19;
+            end
+        else begin
+            sig_149 = hw_5;
+            end
+        end
+
+else begin
+    chip_15 = rst_5;
+    if (  rx_10  != tx_13 ) begin
+        reg_18 = cfg_7;
+        end
+    else if (  fsm_6  || rx_11  && err_7 ) begin
+        rx_20 = err_6;
+        end
+    else begin
+        core_13 = cfg_4;
+        end
+    end
+
+
+REQUIREMENTS:
+
+Property Structure: Follow the exact BNF grammar provided for properties
+
+Timing:
+-For ASYNCHRONOUS: Use combinational checks or immediate assertions
+-Completeness: Ensure the property covers the intended behavior
+-Correctness: Verify the property matches the code logic
+-Readability: Use clear naming and proper formatting
+
+GENERATION INSTRUCTIONS:
++Analyze the original code and generate a SystemVerilog property that:
+-Captures the essential behavior or invariant
+-Uses proper temporal operators for the design type
+-Follows the provided BNF grammar precisely
+-Includes appropriate assertions (assert, cover, assume) as needed
+-Avoid generating 1 single property that encapsulates all the evaluations, instead generate as many as possible for atomicity
+
+Examples for few-shot (take these examples as reference, not to generate properties for them):
+    {
+      "code": "if (  clk_17  || hw_5 ) begin \n     tx_27 = rx_12;\n    if ( hw_120  != rx_4  && cfg_7  != core_3 ) begin\n        chip_5 = tx_6;\n    end\n        if ( data_18 ) begin\n            auth_6 = rx_12;\n        end\nend\n",
+      "assertion": "property name; (  clk_17  || hw_5 ) |=> tx_27 == rx_12 ;endproperty \n property name; (  clk_17  || hw_5 ) &&  (  hw_120  !=…e; (  clk_17  || hw_5 ) &&  (  hw_120  != rx_4  && cfg_7  != core_3 ) &&  (  data_18 ) |=> auth_6 == rx_12 ;endproperty \n "
+    },
+    {
+      "code": "if (  rx_11  || sig_3  && sig_12 ) begin \n     hw_16 = clk_16;\n    if ( rst_19  != rx_6 ) begin\n        chip_96 = err_4;\n    end\n        if ( reg_1  || auth_7  != clk_10  && chip_20 ) begin\n            core_16 = err_5;\n        end\nend\n",
+      "assertion": "property name; (  rx_11  || sig_3  && sig_12 ) |=> hw_16 == clk_16 ;endproperty \n property name; (  rx_11  || sig_3  && sig…&& sig_12 ) &&  (  rst_19  != rx_6 ) &&  (  reg_1  || auth_7  != clk_10  && chip_20 ) |=> core_16 == err_5 ;endproperty \n "
+    },
+    {
+      "code": "if (  fsm_9  && rst_4  != sig_2  || clk_5 ) begin \n     fsm_1 = core_10;\n     sig_14 = data_3;\n     fsm_10 = err_4;\n    if ( chip_11 ) begin\n        fsm_14 = data_6;\n        reg_12 = auth_17;\n        cfg_19 = auth_7;\n    end\n        if ( err_8  && fsm_14  && core_18 ) begin\n            fsm_2 = chip_17;\n            reg_11 = core_14;\n            fsm_20 = err_3;\n        end\nend\n",
+      "assertion": "property name; (  fsm_9  && rst_4  != sig_2  || clk_5 ) |=> fsm_1 == core_10 && sig_14 == data_3 && fsm_10 == err_4 ;endprop…ip_11 ) &&  (  err_8  && fsm_14  && core_18 ) |=> fsm_2 == chip_17 && reg_11 == core_14 && fsm_20 == err_3 ;endproperty \n "
+    },
+    {
+      "code": "if (  rx_19 ) begin \n     chip_16 = chip_14;\n     reg_4 = core_16;\n     rx_20 = auth_20;\n    if ( tx_18  || auth_6 ) begin\n        core_12 = reg_9;\n        reg_2 = err_1;\n        reg_14 = rst_6;\n    end\n        if ( fsm_2  != tx_17 ) begin\n            data_185 = fsm_7;\n            sig_6 = fsm_5;\n            fsm_3 = hw_15;\n        end\nend\n",
+      "assertion": "property name; (  rx_19 ) |=> chip_16 == chip_14 && reg_4 == core_16 && rx_20 == auth_20 ;endproperty \n property name; (  r…  (  tx_18  || auth_6 ) &&  (  fsm_2  != tx_17 ) |=> data_185 == fsm_7 && sig_6 == fsm_5 && fsm_3 == hw_15 ;endproperty \n "
+    },
+    {
+      "code": "if (  err_4  != fsm_19  && rst_8  && err_5 ) begin \n     hw_38 = fsm_8;\n     data_14 = fsm_5;\n    if ( err_20 ) begin\n  …uth_2;\n    end\n        if ( data_98 ) begin\n            reg_173 = tx_7;\n            reg_19 = fsm_8;\n        end\nend\n",
+      "assertion": "property name; (  err_4  != fsm_19  && rst_8  && err_5 ) |=> hw_38 == fsm_8 && data_14 == fsm_5 ;endproperty \n property nam…4  != fsm_19  && rst_8  && err_5 ) &&  (  err_20 ) &&  (  data_98 ) |=> reg_173 == tx_7 && reg_19 == fsm_8 ;endproperty \n "
+    }

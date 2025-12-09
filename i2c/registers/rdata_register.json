@@ -1,0 +1,30 @@
+{
+  "description": "I2C Read Data Register. Contains the most recently received data byte from the I2C RX FIFO, accessible by software in Host mode.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "data_access",
+    "title": "I2C RDATA Register",
+    "content": {
+      "name": "RDATA",
+      "offset": "0x18",
+      "reset_default": "0x0",
+      "reset_mask": "0xff",
+      "fields": [
+        {
+          "bits": "7:0",
+          "name": "RDATA",
+          "type": "ro",
+          "reset": "x",
+          "description": "Read-only register holding the data byte received from the I2C RX FIFO."
+        },
+        {
+          "bits": "31:8",
+          "name": "Reserved",
+          "type": "reserved",
+          "description": "Reserved bits for future use."
+        }
+      ]
+    }
+  }
+}

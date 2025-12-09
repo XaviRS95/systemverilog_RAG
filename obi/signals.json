@@ -1,0 +1,116 @@
+{
+  "description": "OBI protocol related behavior, constraints, and requirements of individual signals in master-slave transactions in the OBI protocol. The byte enable (be) indicates which bytes are active for a transfer and must be contiguous; misaligned accesses may require multiple transactions. Address (addr) signals must align with be values. Transaction identifiers aid and rid allow interconnects to route responses correctly. Optional signals prot and memtype define protection levels and memory attributes. atop signals specify atomic transactions (LR/SC or AMO operations), while exokay indicates success or failure of exclusive transactions. Parity signals (reqpar, gntpar, rvalidpar, rreadypar) ensure interface integrity, and checksums (achk, rchk) validate the address and response phase signals. All signals follow strict rules for timing, stability, and platform-defined behavior, with requirements ensuring proper alignment, atomicity, exclusivity, and protocol compliance during each phase.",
+  "metadata" : {
+      "definitions": {
+        "be": "Not all be signal values are considered valid. The only valid be signals values are the ones needed to support transfers resulting from (possibly mis-aligned) byte, halfword, word, or double-word (for DATA_WIDTH=64) loads/stores.\n\nA misaligned load/store is a load/store in which the address is not aligned to the related data, i.e. a load/store of a halfword with a non-halfword-aligned address or a load/store of a word with a non-word-aligned address.\n\nMasters that perform misaligned load/stores might have to issue multiple OBI transactions for each such load/store.\n\nThe slave behavior in case of invalid be signaling is unpredictable. There is no requirement for slaves to signal an OBI error in case of invalid be signaling.",
+        "addr": "The least significant addr bits (i.e. addr[1:0] in case DATA_WIDTH = 32, addr[2:0] in case DATA_WIDTH = 64) shall be consistent with the be value during the address phase of a transaction, i.e.:\n\nIf i is the index of the least significant bit in be that is 1, then the least significant addr bits shall be <= i.\n\nExamples: If be[] = 4’b0001 → addr[1:0] <= 0; be[] = 4’b0100 → addr[1:0] <= 2; be[] = 4’b0110 → addr[1:0] <= 1.\n\nThe slave behavior in case of invalid addr signaling is unpredictable.",
+        "aid_rid": "The transaction identifiers (aid, rid) are intended to be used by interconnect infrastructure to route back the response transfers to the master from which the corresponding address phase transfer originated.\n\nThe interconnect will add bits to aid and the slave must mirror back this aid as rid. OBI links are always in-order regardless of the values of aid or rid.",
+        "prot": "The prot signal is used to specify additional protection attributes for a transaction. It is optional. If unused, it should be tied off.\n\nprot[0]: Instruction access (0) vs. Data access (1)\nprot[2:1]: User/Application (00), Supervisor (01), Reserved (10), Machine (11) — matching RISC-V privilege levels.",
+        "memtype": "The memtype signal is used to specify additional memory attributes for a transaction. It is optional. If unused, it should be tied off.\n\nmemtype[0]: Non-bufferable (0) or Bufferable (1)\nmemtype[1]: Non-cacheable (0) or Cacheable (1)\n\nA master can drive this signal based on its PMA (Physical Memory Attributes).",
+        "atop": "The atop signal is used to signal the type of atomic memory transaction (from the RISC-V A extension).\n\natop[5] = 1 → atomic transaction\natop[4:0] = instruction bits [31:27] for atomic op types:\n  • 5'h2 : LR.W/D\n  • 5'h3 : SC.W/D\n  • 5'h1 : AMOSWAP.W/D\n  • 5'h0 : AMOADD.W/D\n  • 5'h4 : AMOXOR.W/D\n  • 5'hC : AMOAND.W/D\n  • 5'h8 : AMOOR.W/D\n  • 5'h10: AMOMIN.W/D\n  • 5'h14: AMOMAX.W/D\n  • 5'h18: AMOMINU.W/D\n  • 5'h1C: AMOMAXU.W/D\n\nFor AMO* ops: the transaction returns rdata = memory[addr], then stores operator(rdata, wdata) back to memory[addr].",
+        "exokay": "The exokay signal is used to indicate success/failure of exclusive transactions (LR.W/D and SC.W/D).\n\nexokay = 1: transaction succeeded\nexokay = 0: transaction failed\n\nRules:\n• For LR.W/D (atop = 0x2): exokay = 1 only if the slave supports exclusives.\n• For SC.W/D (atop = 0x3): exokay = 1 only if reservation is valid and slave supports exclusives.\n• All other cases: exokay = 0.\n\nTable 5 maps exokay and err signals:\n 00 = success of non-exclusive or failure of exclusive\n 01 = success of exclusive\n 10 = bus error\n 11 = reserved",
+        "reqpar_gntpar_rvalidpar_rreadypar": "These are parity protection signals used to enhance interface integrity.\nThey are odd parity signals:\n• reqpar = ~req\n• gntpar = ~gnt\n• rvalidpar = ~rvalid\n• rreadypar = ~rready\n\nThey must always be valid at each rising clk edge (when not in reset).",
+        "achk": "The achk signal provides a checksum (e.g., parity, SECDED) for all address phase signals (excluding achk itself). The exact checksum algorithm is platform-specific.\n\nRequirements:\n• achk must only be correct during clk rising edges when req = 1.\n• achk must not depend on wdata or wuser for read transactions.",
+        "rchk": "The rchk signal provides a checksum for response phase signals (excluding rchk itself). The checksum algorithm is platform-defined.\n\nRequirements:\n• rchk must only be valid at clk rising edges when rvalid = 1.\n• rchk must not depend on rdata or ruser for write transactions."
+      },
+      "requirements": [
+        {
+          "id": "R-7",
+          "description": "The be values during the address phase of a transaction shall be as follows:\n• At least one of the be bits shall be set to 1.\n• The 1’s in be shall be contiguous."
+        },
+        {
+          "id": "R-8",
+          "description": "The least significant addr bits shall be consistent with the be value. If i is the index of the least significant set bit in be, then addr[1:0] (or addr[2:0]) must be <= i."
+        },
+        {
+          "id": "R-9",
+          "description": "The slave shall mirror back the value of aid as rid in the response transfer."
+        },
+        {
+          "id": "R-10.1",
+          "description": "atop[5] shall be 1 for atomic transactions and 0 otherwise."
+        },
+        {
+          "id": "R-10.2",
+          "description": "atop[4:0] shall match bits [31:27] of the atomic instruction or be 0 otherwise."
+        },
+        {
+          "id": "R-10.3",
+          "description": "LR.W shall have we = 0; other atomic operations shall have we = 1."
+        },
+        {
+          "id": "R-10.4",
+          "description": "The address used in atomic transactions must be naturally aligned."
+        },
+        {
+          "id": "R-10.5",
+          "description": "The initiator ID (aid) shall be used for atomic transactions."
+        },
+        {
+          "id": "R-11",
+          "description": "An OBI master shall not initiate a new exclusive transaction if one is still outstanding."
+        },
+        {
+          "id": "R-12",
+          "description": "exokay shall indicate success (1) or failure (0) for exclusive transactions."
+        },
+        {
+          "id": "R-12.1",
+          "description": "For LR.W/D transactions, exokay = 1 only if the slave supports exclusive accesses."
+        },
+        {
+          "id": "R-12.2",
+          "description": "For SC.W/D, exokay = 1 only if reservation is valid and exclusive accesses are supported."
+        },
+        {
+          "id": "R-12.3",
+          "description": "Other transactions must signal exokay = 0."
+        },
+        {
+          "id": "R-12.4",
+          "description": "exokay and err values must follow Table 5."
+        },
+        {
+          "id": "R-13",
+          "description": "reqpar shall be the inverse of req at each rising clk edge (when not in reset)."
+        },
+        {
+          "id": "R-14",
+          "description": "gntpar shall be the inverse of gnt at each rising clk edge (when not in reset)."
+        },
+        {
+          "id": "R-15",
+          "description": "rvalidpar shall be the inverse of rvalid at each rising clk edge (when not in reset)."
+        },
+        {
+          "id": "R-16",
+          "description": "rreadypar shall be the inverse of rready at each rising clk edge (when not in reset)."
+        },
+        {
+          "id": "R-17",
+          "description": "The achk signal shall provide a checksum of the other address phase signals in a platform-defined manner."
+        },
+        {
+          "id": "R-17.1",
+          "description": "The achk checksum only needs to be correct at rising clk edges when req = 1."
+        },
+        {
+          "id": "R-17.2",
+          "description": "The achk signal must not depend on wdata or wuser for read transactions."
+        },
+        {
+          "id": "R-18",
+          "description": "The rchk signal shall provide a checksum of the other response phase signals in a platform-defined manner."
+        },
+        {
+          "id": "R-18.1",
+          "description": "The rchk checksum only needs to be valid at rising clk edges when rvalid = 1."
+        },
+        {
+          "id": "R-18.2",
+          "description": "The rchk signal must not depend on rdata or ruser for write transactions."
+        }
+      ]
+  }
+}
+

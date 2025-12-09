@@ -1,0 +1,46 @@
+{
+  "!else": [
+    {
+      "code": "if (  reg_14  != rx_2 ) begin \n     tx_114 = clk_12;\n     tx_9 = data_3;\n    if ( clk_15  != tx_7  && clk_7 ) begin\n        err_14 = rst_18;\n        tx_33 = tx_6;\n    end\n        if ( chip_1  || sig_15  != sig_2  && data_19 ) begin\n            rst_4 = tx_15;\n            cfg_183 = reg_14;\n        end\nend\n",
+      "assertion": "property name; (  reg_14  != rx_2 ) |=> tx_114 == clk_12 && tx_9 == data_3 ;endproperty \n property name; (  reg_14  != rx_2… tx_7  && clk_7 ) &&  (  chip_1  || sig_15  != sig_2  && data_19 ) |=> rst_4 == tx_15 && cfg_183 == reg_14 ;endproperty \n "
+    },
+    {
+      "code": "if (  chip_18 ) begin \n     fsm_5 = chip_10;\n     data_9 = tx_6;\n    if ( auth_10 ) begin\n        hw_9 = data_10;\n        err_50 = cfg_3;\n    end\n        if ( tx_15  != hw_17  || auth_120  && hw_14 ) begin\n            fsm_4 = err_20;\n            chip_12 = cfg_18;\n        end\nend\n",
+      "assertion": "property name; (  chip_18 ) |=> fsm_5 == chip_10 && data_9 == tx_6 ;endproperty \n property name; (  chip_18 ) &&  (  auth_1… &&  (  auth_10 ) &&  (  tx_15  != hw_17  || auth_120  && hw_14 ) |=> fsm_4 == err_20 && chip_12 == cfg_18 ;endproperty \n "
+    },
+    {
+      "code": "if (  sig_5  && rx_2 ) begin \n     err_1 = auth_12;\n     fsm_5 = data_17;\n    if ( cfg_7  || cfg_7 ) begin\n        tx_5 = fsm_19;\n        cfg_19 = data_8;\n    end\n        if ( rst_19  != rx_1 ) begin\n            hw_15 = err_13;\n            sig_1 = reg_9;\n        end\nend\n",
+      "assertion": "property name; (  sig_5  && rx_2 ) |=> err_1 == auth_12 && fsm_5 == data_17 ;endproperty \n property name; (  sig_5  && rx_2…  sig_5  && rx_2 ) &&  (  cfg_7  || cfg_7 ) &&  (  rst_19  != rx_1 ) |=> hw_15 == err_13 && sig_1 == reg_9 ;endproperty \n "
+    },
+    {
+      "code": "if (  fsm_12 ) begin \n     sig_4 = data_17;\n    if ( auth_19  != fsm_1  || core_10  || chip_19 ) begin\n        clk_17 = reg_4;\n    end\n        if ( err_11  && tx_11  || data_8  != rst_10 ) begin\n            chip_2 = rx_3;\n        end\nend\n",
+      "assertion": "property name; (  fsm_12 ) |=> sig_4 == data_17 ;endproperty \n property name; (  fsm_12 ) &&  (  auth_19  != fsm_1  || core…_19  != fsm_1  || core_10  || chip_19 ) &&  (  err_11  && tx_11  || data_8  != rst_10 ) |=> chip_2 == rx_3 ;endproperty \n "
+    },
+    {
+      "code": "if (  data_19  != tx_12 ) begin \n     rx_12 = reg_18;\n     data_15 = clk_4;\n    if ( tx_17  || tx_16  != sig_17  || sig_3 ) begin\n        data_19 = sig_9;\n        hw_1 = rx_18;\n    end\n        if ( rst_4  && reg_15 ) begin\n            rx_16 = fsm_2;\n            hw_9 = rst_16;\n        end\nend\n",
+      "assertion": "property name; (  data_19  != tx_12 ) |=> rx_12 == reg_18 && data_15 == clk_4 ;endproperty \n property name; (  data_19  != …  (  tx_17  || tx_16  != sig_17  || sig_3 ) &&  (  rst_4  && reg_15 ) |=> rx_16 == fsm_2 && hw_9 == rst_16 ;endproperty \n "
+    }
+  ],
+  "else": [
+    {
+      "code": "if (  clk_17  || hw_5 ) begin \n     tx_27 = rx_12;\n    if ( hw_120  != rx_4  && cfg_7  != core_3 ) begin\n        chip_5 = tx_6;\n    end\n        if ( data_18 ) begin\n            auth_6 = rx_12;\n        end\nend\n",
+      "assertion": "property name; (  clk_17  || hw_5 ) |=> tx_27 == rx_12 ;endproperty \n property name; (  clk_17  || hw_5 ) &&  (  hw_120  !=…e; (  clk_17  || hw_5 ) &&  (  hw_120  != rx_4  && cfg_7  != core_3 ) &&  (  data_18 ) |=> auth_6 == rx_12 ;endproperty \n "
+    },
+    {
+      "code": "if (  rx_11  || sig_3  && sig_12 ) begin \n     hw_16 = clk_16;\n    if ( rst_19  != rx_6 ) begin\n        chip_96 = err_4;\n    end\n        if ( reg_1  || auth_7  != clk_10  && chip_20 ) begin\n            core_16 = err_5;\n        end\nend\n",
+      "assertion": "property name; (  rx_11  || sig_3  && sig_12 ) |=> hw_16 == clk_16 ;endproperty \n property name; (  rx_11  || sig_3  && sig…&& sig_12 ) &&  (  rst_19  != rx_6 ) &&  (  reg_1  || auth_7  != clk_10  && chip_20 ) |=> core_16 == err_5 ;endproperty \n "
+    },
+    {
+      "code": "if (  fsm_9  && rst_4  != sig_2  || clk_5 ) begin \n     fsm_1 = core_10;\n     sig_14 = data_3;\n     fsm_10 = err_4;\n    if ( chip_11 ) begin\n        fsm_14 = data_6;\n        reg_12 = auth_17;\n        cfg_19 = auth_7;\n    end\n        if ( err_8  && fsm_14  && core_18 ) begin\n            fsm_2 = chip_17;\n            reg_11 = core_14;\n            fsm_20 = err_3;\n        end\nend\n",
+      "assertion": "property name; (  fsm_9  && rst_4  != sig_2  || clk_5 ) |=> fsm_1 == core_10 && sig_14 == data_3 && fsm_10 == err_4 ;endprop…ip_11 ) &&  (  err_8  && fsm_14  && core_18 ) |=> fsm_2 == chip_17 && reg_11 == core_14 && fsm_20 == err_3 ;endproperty \n "
+    },
+    {
+      "code": "if (  rx_19 ) begin \n     chip_16 = chip_14;\n     reg_4 = core_16;\n     rx_20 = auth_20;\n    if ( tx_18  || auth_6 ) begin\n        core_12 = reg_9;\n        reg_2 = err_1;\n        reg_14 = rst_6;\n    end\n        if ( fsm_2  != tx_17 ) begin\n            data_185 = fsm_7;\n            sig_6 = fsm_5;\n            fsm_3 = hw_15;\n        end\nend\n",
+      "assertion": "property name; (  rx_19 ) |=> chip_16 == chip_14 && reg_4 == core_16 && rx_20 == auth_20 ;endproperty \n property name; (  r…  (  tx_18  || auth_6 ) &&  (  fsm_2  != tx_17 ) |=> data_185 == fsm_7 && sig_6 == fsm_5 && fsm_3 == hw_15 ;endproperty \n "
+    },
+    {
+      "code": "if (  err_4  != fsm_19  && rst_8  && err_5 ) begin \n     hw_38 = fsm_8;\n     data_14 = fsm_5;\n    if ( err_20 ) begin\n  …uth_2;\n    end\n        if ( data_98 ) begin\n            reg_173 = tx_7;\n            reg_19 = fsm_8;\n        end\nend\n",
+      "assertion": "property name; (  err_4  != fsm_19  && rst_8  && err_5 ) |=> hw_38 == fsm_8 && data_14 == fsm_5 ;endproperty \n property nam…4  != fsm_19  && rst_8  && err_5 ) &&  (  err_20 ) &&  (  data_98 ) |=> reg_173 == tx_7 && reg_19 == fsm_8 ;endproperty \n "
+    }
+  ]
+}

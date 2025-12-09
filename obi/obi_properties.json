@@ -1,0 +1,52 @@
+{
+  "description": "List of OBI protocol configurable properties and their default values, including signal widths and combinatorial grant settings. Defines parameters such as COMB_GNT, auser, wuser, ruser widths, address and data widths, ID width, and check signal widths. Explains which cores (RI5CY, Ibex, CV32E40P) lack certain user signals and specifies valid data width settings.",
+  "metadata": {
+    "obi_properties": [
+      {
+        "Property": "COMB_GNT",
+        "Default Value": "False",
+        "Comment": "Defines whether gnt is allowed to combinatorially depend on OBI inputs."
+      },
+      {
+        "Property": "AUSER_WIDTH",
+        "Default Value": "0",
+        "Comment": "Width of the auser signal. RI5CY, Ibex, CV32E40P do not have the auser signal."
+      },
+      {
+        "Property": "WUSER_WIDTH",
+        "Default Value": "0",
+        "Comment": "Width of the wuser signal. RI5CY, Ibex, CV32E40P do not have the wuser signal."
+      },
+      {
+        "Property": "RUSER_WIDTH",
+        "Default Value": "0",
+        "Comment": "Width of the ruser signal. RI5CY, Ibex, CV32E40P do not have the ruser signal."
+      },
+      {
+        "Property": "ADDR_WIDTH",
+        "Default Value": "32",
+        "Comment": "Width of the addr signal."
+      },
+      {
+        "Property": "DATA_WIDTH",
+        "Default Value": "32",
+        "Comment": "Width of the rdata and wdata signals. be width is DATA_WIDTH / 8. Valid DATA_WIDTH settings are 32 and 64."
+      },
+      {
+        "Property": "ID_WIDTH",
+        "Default Value": "0",
+        "Comment": "Width of the aid and rid signals."
+      },
+      {
+        "Property": "ACHK_WIDTH",
+        "Default Value": "0",
+        "Comment": "Width of the achk signal."
+      },
+      {
+        "Property": "RCHK_WIDTH",
+        "Default Value": "0",
+        "Comment": "Width of the rchk signal."
+      }
+  ]
+  }
+}

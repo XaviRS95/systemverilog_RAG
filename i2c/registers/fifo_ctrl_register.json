@@ -1,0 +1,52 @@
+{
+  "description": "I2C FIFO control register. Used to reset TX, RX, FMT, and ACQ FIFOs.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "core_control",
+    "title": "I2C FIFO_CTRL Register",
+    "content": {
+      "name": "FIFO_CTRL",
+      "offset": "0x20",
+      "reset_default": "0x0",
+      "reset_mask": "0x183",
+      "fields": [
+        {
+          "bits": "8",
+          "name": "TXRST",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "TX FIFO reset. Write 1 to reset; read returns 0."
+        },
+        {
+          "bits": "7",
+          "name": "ACQRST",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "ACQ FIFO reset. Write 1 to reset; read returns 0."
+        },
+        {
+          "bits": "6:2",
+          "name": "Reserved",
+          "type": "",
+          "reset": "",
+          "description": "Reserved"
+        },
+        {
+          "bits": "1",
+          "name": "FMTRST",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "FMT FIFO reset. Write 1 to reset; read returns 0."
+        },
+        {
+          "bits": "0",
+          "name": "RXRST",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "RX FIFO reset. Write 1 to reset; read returns 0."
+        }
+      ]
+    }
+  }
+}

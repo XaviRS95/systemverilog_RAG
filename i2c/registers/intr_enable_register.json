@@ -1,0 +1,128 @@
+{
+  "description": "Interrupt Enable Register. Controls which interrupt sources are enabled within the I2C module. Each bit corresponds to an interrupt event from the INTR_STATE register.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "core_control",
+    "title": "I2C INTR_ENABLE Register",
+    "content": {
+      "name": "INTR_ENABLE",
+      "offset": "0x4",
+      "reset_default": "0x0",
+      "reset_mask": "0x7fff",
+      "fields": [
+        {
+          "bit": 0,
+          "name": "fmt_threshold",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.fmt_threshold is set."
+        },
+        {
+          "bit": 1,
+          "name": "rx_threshold",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.rx_threshold is set."
+        },
+        {
+          "bit": 2,
+          "name": "acq_threshold",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.acq_threshold is set."
+        },
+        {
+          "bit": 3,
+          "name": "rx_overflow",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.rx_overflow is set."
+        },
+        {
+          "bit": 4,
+          "name": "controller_halt",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.controller_halt is set."
+        },
+        {
+          "bit": 5,
+          "name": "scl_interference",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.scl_interference is set."
+        },
+        {
+          "bit": 6,
+          "name": "sda_interference",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.sda_interference is set."
+        },
+        {
+          "bit": 7,
+          "name": "stretch_timeout",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.stretch_timeout is set."
+        },
+        {
+          "bit": 8,
+          "name": "sda_unstable",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.sda_unstable is set."
+        },
+        {
+          "bit": 9,
+          "name": "cmd_complete",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.cmd_complete is set."
+        },
+        {
+          "bit": 10,
+          "name": "tx_stretch",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.tx_stretch is set."
+        },
+        {
+          "bit": 11,
+          "name": "tx_threshold",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.tx_threshold is set."
+        },
+        {
+          "bit": 12,
+          "name": "acq_stretch",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.acq_stretch is set."
+        },
+        {
+          "bit": 13,
+          "name": "unexp_stop",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.unexp_stop is set."
+        },
+        {
+          "bit": 14,
+          "name": "host_timeout",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable interrupt when INTR_STATE.host_timeout is set."
+        },
+        {
+          "bits": "31:15",
+          "name": "Reserved",
+          "type": "reserved",
+          "description": "Reserved bits for future use."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "description": "I2C Live Status Register. Reflects real-time status of FIFOs and bus activity for both Host and Target modes.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "status_monitoring",
+    "title": "I2C LIVE_STATUS Register",
+    "content": {
+      "name": "LIVE_STATUS",
+      "offset": "0x14",
+      "reset_default": "0x33c",
+      "reset_mask": "0x7ff",
+      "fields": [
+        {
+          "bit": 0,
+          "name": "FMTFULL",
+          "type": "ro",
+          "reset": "x",
+          "description": "Host mode FMT FIFO is full."
+        },
+        {
+          "bit": 1,
+          "name": "RXFULL",
+          "type": "ro",
+          "reset": "x",
+          "description": "Host mode RX FIFO is full."
+        },
+        {
+          "bit": 2,
+          "name": "FMTEMPTY",
+          "type": "ro",
+          "reset": "0x1",
+          "description": "Host mode FMT FIFO is empty."
+        },
+        {
+          "bit": 3,
+          "name": "HOSTIDLE",
+          "type": "ro",
+          "reset": "0x1",
+          "description": "Host functionality is idle. No Host transaction is in progress."
+        },
+        {
+          "bit": 4,
+          "name": "TARGETIDLE",
+          "type": "ro",
+          "reset": "0x1",
+          "description": "Target functionality is idle. No Target transaction is in progress."
+        },
+        {
+          "bit": 5,
+          "name": "RXEMPTY",
+          "type": "ro",
+          "reset": "0x1",
+          "description": "Host mode RX FIFO is empty."
+        },
+        {
+          "bit": 6,
+          "name": "TXFULL",
+          "type": "ro",
+          "reset": "x",
+          "description": "Target mode TX FIFO is full."
+        },
+        {
+          "bit": 7,
+          "name": "ACQFULL",
+          "type": "ro",
+          "reset": "x",
+          "description": "Target mode receive FIFO is full."
+        },
+        {
+          "bit": 8,
+          "name": "TXEMPTY",
+          "type": "ro",
+          "reset": "0x1",
+          "description": "Target mode TX FIFO is empty."
+        },
+        {
+          "bit": 9,
+          "name": "ACQEMPTY",
+          "type": "ro",
+          "reset": "0x1",
+          "description": "Target mode receive FIFO is empty."
+        },
+        {
+          "bit": 10,
+          "name": "ACK_CTRL_STRETCH",
+          "type": "ro",
+          "reset": "x",
+          "description": "Target mode stretching at (N)ACK phase due to zero count in TARGET_ACK_CTRL.NBYTES."
+        },
+        {
+          "bits": "31:11",
+          "name": "Reserved",
+          "type": "reserved",
+          "description": "Reserved bits for future use."
+        }
+      ]
+    }
+  }
+}

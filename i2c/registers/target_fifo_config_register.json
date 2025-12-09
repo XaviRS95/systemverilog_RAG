@@ -1,0 +1,45 @@
+{
+  "description": "Target mode FIFO configuration. Configures threshold levels for TX and ACQ FIFOs to trigger interrupts.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "core_control",
+    "title": "I2C TARGET_FIFO_CONFIG Register",
+    "content": {
+      "name": "TARGET_FIFO_CONFIG",
+      "offset": "0x28",
+      "reset_default": "0x0",
+      "reset_mask": "0xfff0fff",
+      "fields": [
+                {
+          "bits": "31:28",
+          "name": "Reserved",
+          "type": "",
+          "reset": "",
+          "description": "Reserved"
+        },
+        {
+          "bits": "27:16",
+          "name": "ACQ_THRESH",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Threshold level for ACQ interrupts. When the level of data in the ACQ FIFO is above this setting, the acq_threshold interrupt will be asserted."
+        },
+        {
+          "bits": "15:12",
+          "name": "Reserved",
+          "type": "",
+          "reset": "",
+          "description": "Reserved"
+        },
+        {
+          "bits": "11:0",
+          "name": "TX_THRESH",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Threshold level for TX interrupts. When the number of used entries in the TX FIFO is below this setting, the tx_threshold interrupt will be asserted."
+        }
+      ]
+    }
+  }
+}

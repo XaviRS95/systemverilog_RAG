@@ -1,0 +1,72 @@
+{
+  "description": "I2C Control Register. Controls enabling of host/target functionality, test modes, and various bus behaviors in the I2C peripheral.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "core_control",
+    "title": "I2C CTRL Register",
+    "content": {
+      "name": "CTRL",
+      "offset": "0x10",
+      "reset_default": "0x0",
+      "reset_mask": "0x7f",
+      "fields": [
+        {
+          "bit": 0,
+          "name": "ENABLEHOST",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable Host I2C functionality."
+        },
+        {
+          "bit": 1,
+          "name": "ENABLETARGET",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable Target I2C functionality."
+        },
+        {
+          "bit": 2,
+          "name": "LLPBK",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable I2C line loopback test. When enabled, the internal design sees ACQ and RX data as '1'."
+        },
+        {
+          "bit": 3,
+          "name": "NACK_ADDR_AFTER_TIMEOUT",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable NACKing the address on a stretch timeout. Used in Target mode to handle SMBus or non-SMBus address ACK/NACK behavior."
+        },
+        {
+          "bit": 4,
+          "name": "ACK_CTRL_EN",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable I2C Target ACK Control Mode. Works with TARGET_ACK_CTRL.NBYTES to allow software to control ACK/NACKing behavior."
+        },
+        {
+          "bit": 5,
+          "name": "MULTI_CONTROLLER_MONITOR_EN",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable the bus monitor in multi-controller mode. Tracks bus busy/free state and ensures proper controller participation in multi-controller environments."
+        },
+        {
+          "bit": 6,
+          "name": "TX_STRETCH_CTRL_EN",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Enable TX stretch control. Causes read transfers to set TARGET_EVENTS.TX_PENDING and allows software to control when data is released from TX FIFO."
+        },
+        {
+          "bits": "31:7",
+          "name": "Reserved",
+          "type": "reserved",
+          "description": "Reserved bits for future use."
+        }
+      ]
+    }
+  }
+}

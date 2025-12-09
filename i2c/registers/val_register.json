@@ -1,0 +1,31 @@
+{
+  "description": "Oversampled RX values for I2C lines SDA and SCL.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "core_status",
+    "title": "I2C VAL Register",
+    "content": {
+      "name": "VAL",
+      "offset": "0x38",
+      "reset_default": "0x0",
+      "reset_mask": "0xffffffff",
+      "fields": [
+        {
+          "bits": "31:16",
+          "name": "SDA_RX",
+          "type": "ro",
+          "reset": "x",
+          "description": "Last 16 oversampled values of SDA. Most recent bit is bit 16, oldest 31."
+        },
+        {
+          "bits": "15:0",
+          "name": "SCL_RX",
+          "type": "ro",
+          "reset": "x",
+          "description": "Last 16 oversampled values of SCL. Most recent bit is bit 0, oldest 15."
+        }
+      ]
+    }
+  }
+}

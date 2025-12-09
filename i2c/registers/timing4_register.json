@@ -1,0 +1,45 @@
+{
+  "description": "Detailed I2C timings for stop signal setup and bus free time, expressed in input clock cycles, corresponding to table 10 of the I2C specification.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "timing_control",
+    "title": "I2C TIMING4 Register",
+    "content": {
+      "name": "TIMING4",
+      "offset": "0x4c",
+      "reset_default": "0x0",
+      "reset_mask": "0x1fff1fff",
+      "fields": [
+        {
+          "bits": "31:29",
+          "name": "Reserved",
+          "type": "reserved",
+          "reset": "",
+          "description": "Reserved bits."
+        },
+        {
+          "bits": "28:16",
+          "name": "T_BUF",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Actual time between each STOP signal and the following START signal (bus free time). Sized to support Standard Mode’s 4.7 µs max at 1 GHz core clock."
+        },
+        {
+          "bits": "15:13",
+          "name": "Reserved",
+          "type": "reserved",
+          "reset": "",
+          "description": "Reserved bits."
+        },
+        {
+          "bits": "12:0",
+          "name": "TSU_STO",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Actual setup time for stop signals. Sized to support Standard Mode’s 4.0 µs max at 1 GHz core clock."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,77 @@
+<property_declaration> ::= "property" <identifier> ";"
+                           <property_spec>
+                           "endproperty"
+
+<property_spec> ::= <property_expr> ";"
+
+<property_expr> ::= <bool_expr>
+                   | <sequence_expr>
+                   | <property_implication>
+                   | <property_iff>
+                   | <property_within>
+
+<property_implication> ::= <property_expr> "|->" <property_expr>
+                         | <property_expr> "|=>" <property_expr>
+
+<property_iff> ::= <property_expr> "<->" <property_expr>
+
+<property_within> ::= <property_expr> "within" <sequence_expr>
+
+<sequence_expr> ::= <seq_primary>
+                   | <sequence_expr> "##" <delay_range> <seq_primary>
+                   | <sequence_expr> "and" <sequence_expr>
+                   | <sequence_expr> "or" <sequence_expr>
+
+<seq_primary> ::= <bool_expr>
+                 | "(" <sequence_expr> ")"
+                 | <seq_consecutive_repetition>
+                 | <seq_nonconsecutive_repetition>
+
+<seq_consecutive_repetition> ::= <seq_primary> "[*" <repeat_range> "]"
+
+<seq_nonconsecutive_repetition> ::= <seq_primary> "[->" <repeat_range> "]"
+
+<delay_range> ::= <number>
+                 | <number> ":" <number>
+
+<repeat_range> ::= <number>
+                  | <number> ":" <number>
+
+<bool_expr> ::= <bool_term>
+               | <bool_expr> "||" <bool_term>
+
+<bool_term> ::= <bool_factor>
+                | <bool_term> "&&" <bool_factor>
+
+<bool_factor> ::= [ "!" ] <bool_primary>
+
+<bool_primary> ::= <relational_expr>
+                  | "(" <bool_expr> ")"
+                  | <identifier>
+                  | <number>
+
+<relational_expr> ::= <expression> <rel_op> <expression>
+
+<rel_op> ::= "==" | "!=" | "===" | "!=="
+           | "<" | "<=" | ">" | ">="
+
+<expression> ::= <primary>
+                | <expression> <bin_op> <expression>
+                | <unary_op> <expression>
+                | "(" <expression> ")"
+
+<primary> ::= <identifier> | <number> | <concatenation> | <function_call>
+
+<bin_op> ::= "+" | "-" | "*" | "/" | "%"
+           | "&" | "|" | "^"
+           | "<<" | ">>"
+           | "&&" | "||"
+
+<unary_op> ::= "!" | "~" | "+" | "-" | "&" | "|" | "^"
+
+<identifier> ::= /* SystemVerilog identifier */
+<number> ::= /* literal number */
+<concatenation> ::= "{" <expression_list> "}"
+<expression_list> ::= <expression> | <expression_list> "," <expression>
+
+<function_call> ::= <identifier> "(" [ <expression_list> ] ")"

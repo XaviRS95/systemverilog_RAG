@@ -1,0 +1,59 @@
+{
+  "description": "I2C Host Format Data. Writes to this register are used to define and drive Controller-Mode transactions.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "core_control",
+    "title": "I2C FDATA Register",
+    "content": {
+      "name": "FDATA",
+      "offset": "0x1c",
+      "reset_default": "0x0",
+      "reset_mask": "0x1fff",
+      "fields": [
+        {
+          "bits": "12",
+          "name": "NAKOK",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "For the current controller-transmitter byte (WRITE), do not halt via CONTROLLER_EVENTS or assert the 'controller_halt' interrupt if the current byte is not ACK'd."
+        },
+        {
+          "bits": "11",
+          "name": "RCONT",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "Do not NACK the last byte read, let the read operation continue."
+        },
+        {
+          "bits": "10",
+          "name": "READB",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "Transfer Direction Indicator. If unset, defines a controller-transmitter operation (WRITE). If set, defines a controller-receiver operation (READ)."
+        },
+        {
+          "bits": "9",
+          "name": "STOP",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "Issue a STOP condition after transmitting FBYTE."
+        },
+        {
+          "bits": "8",
+          "name": "START",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "Issue a START condition before transmitting FBYTE."
+        },
+        {
+          "bits": "7:0",
+          "name": "FBYTE",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "Format Byte. If READB is set, this field becomes the number of bytes hardware will automatically read from the bus."
+        }
+      ]
+    }
+  }
+}

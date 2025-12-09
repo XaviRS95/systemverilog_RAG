@@ -1,0 +1,189 @@
+{
+  "description" : "It includes global signals such as clk for timing and reset_n for active-low resets. The A-channel handles address-phase transactions with signals for request (req), grant (gnt), address (addr), write enable (we), byte enable (be), write data (wdata), user-defined signals (auser, wuser), transaction ID (aid), atomic operations (atop), memory type (memtype), protection (prot), parity (reqpar, gntpar), and checksums (achk). The R-channel manages response-phase transactions with signals for response validity (rvalid), readiness (rready), read data (rdata), error (err), user signals (ruser), transaction ID (rid), exclusive access (exokay), parity (rvalidpar, rreadypar), and checksums (rchk). Signal widths and presence may vary depending on implementation and optional extensions (A extension, interface integrity).",
+  "metadata": {
+      "global_signals": [
+        [
+          {
+            "Name": "clk",
+            "Source": "Clock source",
+            "Destination": "All",
+            "Description": "The bus clock times all bus transfers. All signal timings are related to the rising edge of clk."
+          },
+          {
+            "Name": "reset_n",
+            "Source": "Reset controller",
+            "Destination": "All",
+            "Description": "The bus reset signal is active LOW and resets the system and the bus. This is the only active LOW signal."
+          }
+        ]
+      ],
+      "A_channel_signals": [
+        [
+          {
+            "Name": "req",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Address transfer request. req=1 signals the availability of valid address phase signals."
+          },
+          {
+            "Name": "gnt",
+            "Source": "Slave",
+            "Destination": "Master",
+            "Description": "Grant. Ready to accept address transfer. Address transfer is accepted on rising clk with req=1 and gnt=1."
+          },
+          {
+            "Name": "addr[] [*1, *5]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Address"
+          },
+          {
+            "Name": "we",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Write Enable, high for writes, low for reads."
+          },
+          {
+            "Name": "be[] [*2, *5]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Byte Enable. Is set for the bytes to write/read."
+          },
+          {
+            "Name": "wdata[] [*2, *5]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Write data. Only valid for write transactions. Undefined for read transactions."
+          },
+          {
+            "Name": "auser[] [*3,*4]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Address Phase User signals. Valid for both read and write transactions."
+          },
+          {
+            "Name": "wuser[] [*3,*4]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Additional Address Phase User signals. Only valid for write transactions. Undefined for read transactions."
+          },
+          {
+            "Name": "aid[] [*4]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Address Phase transaction identifier."
+          },
+          {
+            "Name": "atop[5:0] [*4, *6]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Atomic Operation."
+          },
+          {
+            "Name": "memtype[1:0] [*4]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Memory type attributes."
+          },
+          {
+            "Name": "prot[2:0] [*4]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Protection attributes."
+          },
+          {
+            "Name": "reqpar [*4, *7]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Parity bit for req signal (odd parity)."
+          },
+          {
+            "Name": "gntpar [*4, *7]",
+            "Source": "Slave",
+            "Destination": "Master",
+            "Description": "Parity bit for gnt signal (odd parity)."
+          },
+          {
+            "Name": "achk[] [*4, *7]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Checksum for address phase signals (except achk itself)."
+          }
+        ]
+      ],
+      "R_channel_signals": [
+        [
+          {
+            "Name": "rvalid",
+            "Source": "Slave",
+            "Destination": "Master",
+            "Description": "Response transfer request. rvalid=1 signals the availability of valid response phase signals. Used for both reads and writes."
+          },
+          {
+            "Name": "rready [*4]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Ready to accept response transfer. Response transfer is accepted on rising clk with rvalid=1 and rready=1."
+          },
+          {
+            "Name": "rdata[] [*2, *5]",
+            "Source": "Slave",
+            "Destination": "Master",
+            "Description": "Read data. Only valid for read transactions. Undefined for write transactions."
+          },
+          {
+            "Name": "err [*4]",
+            "Source": "Slave",
+            "Destination": "Master",
+            "Description": "Error."
+          },
+          {
+            "Name": "ruser[] [*3,*4]",
+            "Source": "Slave",
+            "Destination": "Master",
+            "Description": "Response phase User signals. Only valid for read transactions. Undefined for write transactions."
+          },
+          {
+            "Name": "rid[] [*4]",
+            "Source": "Slave",
+            "Destination": "Master",
+            "Description": "Response Phase transaction identifier."
+          },
+          {
+            "Name": "exokay [*4, *6]",
+            "Source": "Slave",
+            "Destination": "Master",
+            "Description": "Exclusive transaction okay."
+          },
+          {
+            "Name": "rvalidpar [*4, *7]",
+            "Source": "Slave",
+            "Destination": "Master",
+            "Description": "Parity bit for rvalid signal (odd parity)."
+          },
+          {
+            "Name": "rreadypar [*4, *7]",
+            "Source": "Master",
+            "Destination": "Slave",
+            "Description": "Parity bit for rready signal (odd parity)."
+          },
+          {
+            "Name": "rchk[] [*4, *7]",
+            "Source": "Slave",
+            "Destination": "Master",
+            "Description": "Checksum for address phase signals (except rchk itself)."
+          }
+        ]
+      ],
+      "references": {
+      "*1": "Default address width is 32-bit. Address width is controlled by the ADDR_WIDTH property.",
+      "*2": "Default data width is 32-bit (so 32-bit rdata and wdata, 4-bit be). Data width is controlled by the DATA_WIDTH property.",
+      "*3": "Default auser, wuser and RUSER are not present (0 width). Their widths are controlled by the AUSER_WIDTH, WUSER_WIDTH and RUSER_WIDTH properties respectively. The semantics of these signals is implementation defined.",
+      "*4": "New signals not present on RI5CY, Ibex, or CV32E40P. The tie-off values as specified in section 3.7 shall be assumed if signals are not present.",
+      "*5": "The OBI protocol is defined only for little-endian systems.",
+      "*6": "Only present on cores that (optionally) support the A extension.",
+      "*7": "Only present on cores that (optionally) support interface integrity. rreadypar can be omitted if rready is omitted."
+    }
+
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "description": "Detailed I2C timings for data setup and hold times, expressed in input clock cycles, corresponding to I2C specification table 10.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "timing_control",
+    "title": "I2C TIMING3 Register",
+    "content": {
+      "name": "TIMING3",
+      "offset": "0x48",
+      "reset_default": "0x0",
+      "reset_mask": "0x1fff01ff",
+      "fields": [
+        {
+          "bits": "31:29",
+          "name": "Reserved",
+          "type": "reserved",
+          "reset": "",
+          "description": "Reserved bits."
+        },
+        {
+          "bits": "28:16",
+          "name": "THD_DAT",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Actual hold time for data (or ack) bits. Typically represents the round-trip latency from output to input pins. Sized to support Standard Mode’s 3.45 µs max for TVD_DAT at 1 GHz core clock."
+        },
+        {
+          "bits": "15:9",
+          "name": "Reserved",
+          "type": "reserved",
+          "reset": "",
+          "description": "Reserved bits."
+        },
+        {
+          "bits": "8:0",
+          "name": "TSU_DAT",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Actual setup time for data (or ack) bits. Sized to support Standard Mode's 250 ns max at 1 GHz core clock."
+        }
+      ]
+    }
+  }
+}

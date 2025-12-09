@@ -1,0 +1,30 @@
+{
+  "description": "Alert Test Register. Used to manually trigger alert events for testing the I2C alert handling mechanism.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "core_control",
+    "title": "I2C ALERT_TEST Register",
+    "content": {
+      "name": "ALERT_TEST",
+      "offset": "0xC",
+      "reset_default": "0x0",
+      "reset_mask": "0x1",
+      "fields": [
+        {
+          "bit": 0,
+          "name": "fatal_fault",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "Write 1 to trigger one alert event of this kind."
+        },
+        {
+          "bits": "31:1",
+          "name": "Reserved",
+          "type": "reserved",
+          "description": "Reserved bits for future use."
+        }
+      ]
+    }
+  }
+}

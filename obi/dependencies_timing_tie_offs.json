@@ -1,0 +1,56 @@
+{
+  "description": "OBI protocol Rules and requirements for dependencies, timing constraints, and default tie-offs. Covers restrictions to prevent combinatorial loops or deadlocks, defines timing budgets for master, slave, and interconnect modules, and specifies default tie-off values for unused signals. Includes requirements for how OBI link outputs must not combinatorially depend on inputs, exceptions for grant signals, and isolation constraints between master and slave interfaces.",
+  "metadata": {
+      "definitions": {
+        "dependencies": "In order to ease system level integration and system level timing, additional requirements are imposed on the OBI signals. These requirements are aimed at preventing deadlock, combinatorial loops, and unnecessarily long paths at the system level.\n\nSpecifically, OBI link outputs (excluding gnt and gntpar) shall not combinatorially depend on OBI link inputs. Additional inter-link isolation constraints apply when modules implement multiple master or slave interfaces.",
+        "timing": "OBI signals will have specific timing budgets allocated for master, slave, and interconnect modules. These budgets are considered vendor specific (and are not part of this public specification).",
+        "tie_offs": "Some modules do not use all the OBI signals shown in Table 1 (e.g. the instruction OBI interface of RI5CY). In case such incomplete OBI interfaces need to be converted to a complete OBI interface, the following applies:\n\nDefault tie-off values:\n• rready = 1’b1 (e.g., for RI5CY)\n• we = 1’b0\n• be[3:0] = 4’b1111\n• rdata[31:0] = 32’b0\n• wdata[31:0] = 32’b0\n• auser[], wuser[], aid[], ruser[] = 'b0\n• prot = 3’b111 (data access, Machine mode)\n• memtype = 2’b0 (non-bufferable, non-cacheable)\n• atop = 6’b0\n• err = 1’b0\n• exokay = 1’b0\n\nNote: There are no default tie-offs for reqpar, gntpar, rvalidpar, rreadypar, achk, rchk as they depend on dynamic signals."
+      },
+      "requirements": [
+            {
+              "id": "R-19",
+              "description": "OBI link outputs (excluding gnt and gntpar) shall not combinatorially depend on OBI link inputs."
+            },
+            {
+              "id": "R-19.1",
+              "description": "For a master, req shall not combinatorially depend on gnt or rvalid (nor on gntpar or rvalidpar)."
+            },
+            {
+              "id": "R-19.2",
+              "description": "For a master, rready shall not combinatorially depend on gnt or rvalid (nor on gntpar or rvalidpar)."
+            },
+            {
+              "id": "R-19.3",
+              "description": "For a slave, rvalid shall not combinatorially depend on req or rready (nor on reqpar or rreadypar)."
+            },
+            {
+              "id": "R-20",
+              "description": "(COMB_GNT == False) gnt (and gntpar) shall not combinatorially depend on OBI link inputs (default COMB_GNT = false)."
+            },
+            {
+              "id": "R-21",
+              "description": "(COMB_GNT == True) gnt (and gntpar) is allowed to combinatorially depend on OBI link inputs."
+            },
+            {
+              "id": "R-22",
+              "description": "OBI link outputs of any master interface shall not combinatorially depend on OBI link inputs of any other master interface."
+            },
+            {
+              "id": "R-23",
+              "description": "OBI link outputs of any slave interface shall not combinatorially depend on OBI link inputs of any other slave interface."
+            },
+            {
+              "id": "R-24",
+              "description": "A transaction’s req shall not depend on the gnt (or gntpar) for that transaction."
+            },
+            {
+              "id": "R-25",
+              "description": "A transaction’s rvalid shall not depend on the rready (or rreadypar) for that transaction."
+            },
+            {
+              "id": "R-26",
+              "description": "Incompletely connected OBI interfaces shall be tied off as shown in Table 6 unless specified otherwise."
+            }
+      ]
+  }
+}

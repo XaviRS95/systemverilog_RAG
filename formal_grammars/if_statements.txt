@@ -1,0 +1,45 @@
+<conditional_statement> ::= [<unique_priority>] "if" "(" <cond_predicate> ")" <statement_or_null>
+                             { "else" "if" "(" <cond_predicate> ")" <statement_or_null> }
+                             [ "else" <statement_or_null> ]
+
+<unique_priority> ::= "unique" | "unique0" | "priority"
+
+<cond_predicate> ::= <bool_expression> { "&&&" <bool_expression> }
+
+<bool_expression> ::= <bool_term>
+                     | <bool_expression> "||" <bool_term>
+
+<bool_term> ::= <bool_factor>
+                | <bool_term> "&&" <bool_factor>
+
+<bool_factor> ::= [ "!" ] <bool_primary>
+
+<bool_primary> ::= <relational_expression>
+                   | "(" <bool_expression> ")"
+                   | <expression_or_cond_pattern>
+
+<relational_expression> ::= <expression> <rel_op> <expression>
+
+<rel_op> ::= "==" | "!=" | "===" | "!==" | "<" | "<=" | ">" | ">="
+
+<expression_or_cond_pattern> ::= <expression> | <cond_pattern>
+
+<cond_pattern> ::= <expression> "matches" <pattern>
+
+<expression> ::= <identifier>
+                | <number>
+                | "(" <expression> ")"
+                | <expression> <bin_op> <expression>
+                | [<unary_op>] <identifier>
+
+<bin_op> ::= "+" | "-" | "*" | "/" | "%" | "&&" | "||" | "&" | "|" | "^" | "<<" | ">>"
+
+<unary_op> ::= "!" | "~" | "&" | "|" | "^" | "+" | "-"
+
+<statement_or_null> ::= <statement> | ";"
+
+<statement> ::= <simple_statement>
+               | <begin_end_block>
+               | <conditional_statement>   // allows nesting
+
+<begin_end_block> ::= "begin" { <statement> } "end"

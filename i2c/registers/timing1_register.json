@@ -1,0 +1,45 @@
+{
+  "description": "Detailed I2C timings for rise and fall times of the bus lines, expressed in input clock cycles, corresponding to I2C specification table 10.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "timing_control",
+    "title": "I2C TIMING1 Register",
+    "content": {
+      "name": "TIMING1",
+      "offset": "0x40",
+      "reset_default": "0x0",
+      "reset_mask": "0x1ff03ff",
+      "fields": [
+                {
+          "bits": "31:25",
+          "name": "Reserved",
+          "type": "reserved",
+          "reset": "",
+          "description": "Reserved bits."
+        },
+        {
+          "bits": "24:16",
+          "name": "T_F",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "The nominal fall time to anticipate for the bus (influences SDA hold times). Sized to support Standard Mode's 300 ns max at 1 GHz core clock."
+        },
+        {
+          "bits": "15:10",
+          "name": "Reserved",
+          "type": "reserved",
+          "reset": "",
+          "description": "Reserved bits."
+        },
+        {
+          "bits": "9:0",
+          "name": "T_R",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "The nominal rise time to anticipate for the bus (depends on capacitance). Sized to support Standard Mode's 1000 ns max at 1 GHz core clock."
+        }
+      ]
+    }
+  }
+}

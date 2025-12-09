@@ -1,0 +1,49 @@
+{
+  "!if": [
+  {
+  "code":"case ( flag_register_18 ) \n   6'hxb : begin\n\n      if (  sig_15  || rst_12  || reg_19  != cfg_17 ) begin \n          rst_19 = sig_4;\n          fsm_2 = auth_17;\n          if ( auth_13  || clk_6  && data_8  && sig_12 ) begin\n               err_1 = sig_1;\n               auth_7 = data_12;\n          end\n      end\n\n   end\n   default : begin \n      if (  sig_19 ) begin \n          tx_14 = rx_16;\n          hw_19 = core_2;\n          if ( reg_4  && reg_10  || cfg_7  != hw_15 ) begin\n               fsm_5 = hw_15;\n               chip_12 = reg_8;\n          end\n      end\n\n   end\nendcase",
+  "assertion":"property name; ( flag_register_18 ) == ( 6'hxb ) &&  (  sig_15  || rst_12  || reg_19  != cfg_17 ) |=> rst_19 == sig_4 && fsm_2 == auth_17 ;endproperty property name; ( flag_register_18 ) == ( 6'hxb ) &&  (  sig_15  || rst_12  || reg_19  != cfg_17 ) &&  (  auth_13  || clk_6  && data_8  && sig_12 ) |=> err_1 == sig_1 && auth_7 == data_12 ;endproperty  property name;  ( flag_register_18 ) != 6'hxb &&  (  sig_19 ) |=> tx_14 == rx_16 && hw_19 == core_2 ;endproperty  property name;  ( flag_register_18 ) != 6'hxb &&  (  sig_19 ) &&  (  reg_4  && reg_10  || cfg_7  != hw_15 ) |=> fsm_5 == hw_15 && chip_12 == reg_8 ;endproperty "
+  },
+  {
+    "code": "case ( status_buffer_6 ) \n   4'bx0xx : begin\n\n      if (  sig_6  && rx_12  || tx_8  && data_12 ) begin \n          tx_2 =…st_1 ) begin\n               rst_16 = data_4;\n               rx_19 = auth_11;\n          end\n      end\n\n   end\nendcase",
+    "assertion": "property name; ( status_buffer_6 ) == ( 4'bx0xx ) &&  (  sig_6  && rx_12  || tx_8  && data_12 ) |=> tx_2 == hw_10 && sig_1 =…tus_buffer_6 ) != 4'bx0xx &&  (  err_119 ) &&  (  err_20  && rst_1 ) |=> rst_16 == data_4 && rx_19 == auth_11 ;endproperty "
+  },
+  {
+    "code": "case ( control_flag_1 ) \n   7'b1xxx0xx : begin\n\n      if (  cfg_9  != clk_9  || sig_1  != err_3 ) begin \n          data_…th_17 = tx_7;\n               tx_8 = rst_12;\n               data_14 = core_5;\n          end\n      end\n\n   end\nendcase",
+    "assertion": "property name; ( control_flag_1 ) == ( 7'b1xxx0xx ) &&  (  cfg_9  != clk_9  || sig_1  != err_3 ) |=> data_15 == reg_18 && fs…& err_2020  && reg_2  || clk_2020 ) &&  (  clk_9 ) |=> auth_17 == tx_7 && tx_8 == rst_12 && data_14 == core_5 ;endproperty "
+  },
+  {
+    "code": "case ( flag_register_2 ) \n   core_7 : begin\n\n      if (  data_12  || auth_8  != hw_12  || chip_10 ) begin \n          aut…ore_15  || err_10  || fsm_10  || rst_18 ) begin\n               hw_14 = fsm_5;\n          end\n      end\n\n   end\nendcase",
+    "assertion": "property name; ( flag_register_2 ) == ( core_7 ) &&  (  data_12  || auth_8  != hw_12  || chip_10 ) |=> auth_4 == auth_20 ;en…_2 ) != core_7 &&  (  rst_19  && rx_15 ) &&  (  core_15  || err_10  || fsm_10  || rst_18 ) |=> hw_14 == fsm_5 ;endproperty "
+  },
+  {
+    "code": "case ( control_signal_2 ) \n   7'b0101xxx : begin\n\n      if (  tx_11  || rx_19  && auth_3 ) begin \n          fsm_7 = hw_7…       if ( err_15  != hw_3  && sig_18 ) begin\n               sig_1 = clk_20;\n          end\n      end\n\n   end\nendcase",
+    "assertion": "property name; ( control_signal_2 ) == ( 7'b0101xxx ) &&  (  tx_11  || rx_19  && auth_3 ) |=> fsm_7 == hw_7 ;endproperty pro…xx &&  (  fsm_20  != core_17  || rst_16  && core_18 ) &&  (  err_15  != hw_3  && sig_18 ) |=> sig_1 == clk_20 ;endproperty "
+  }
+],
+
+  "if": [
+  {
+    "code": "case ( flag_register_18 ) \n   6'hxb : begin\n\n      if (  sig_15  || rst_12  || reg_19  != cfg_17 ) begin \n          rst_19 = sig_4;\n          fsm_2 = auth_17;\n          if ( auth_13  || clk_6  && data_8  && sig_12 ) begin\n               err_1 = sig_1;\n               auth_7 = data_12;\n          end\n      end\n\n   end\n   default : begin \n      if (  sig_19 ) begin \n          tx_14 = rx_16;\n          hw_19 = core_2;\n          if ( reg_4  && reg_10  || cfg_7  != hw_15 ) begin\n               fsm_5 = hw_15;\n               chip_12 = reg_8;\n          end\n      end\n\n   end\nendcase",
+    "assertion": "property name; ( flag_register_18 ) == ( 6'hxb ) &&  (  sig_15  || rst_12  || reg_19  != cfg_17 ) |=> rst_19 == sig_4 && fsm_2 == auth_17 ;endproperty property name; ( flag_register_18 ) == ( 6'hxb ) &&  (  sig_15  || rst_12  || reg_19  != cfg_17 ) &&  (  auth_13  || clk_6  && data_8  && sig_12 ) |=> err_1 == sig_1 && auth_7 == data_12 ;endproperty  property name;  ( flag_register_18 ) != 6'hxb &&  (  sig_19 ) |=> tx_14 == rx_16 && hw_19 == core_2 ;endproperty  property name;  ( flag_register_18 ) != 6'hxb &&  (  sig_19 ) &&  (  reg_4  && reg_10  || cfg_7  != hw_15 ) |=> fsm_5 == hw_15 && chip_12 == reg_8 ;endproperty "
+  },
+    {
+    "code": "case ( data_status_register_status_4 ) \n   7'bx1x01x0 : begin\n\n      if (  clk_10  != rx_8 ) begin \n          rx_18 = err_10;\n          tx_8 = err_13;\n          sig_14 = hw_5;\n          if ( chip_3  != chip_6  || cfg_11  && auth_18 ) begin\n               fsm_20 = cfg_14;\n               data_1 = err_15;\n               err_10 = rx_18;\n          end\n      end\n\n   end\n   default : begin \n      if (  sig_8  && reg_1 ) begin \n          clk_15 = rx_14;\n          rst_2 = rx_14;\n          core_1 = hw_12;\n          if ( reg_8  || tx_13 ) begin\n               rx_11 = reg_18;\n               chip_6 = reg_18;\n               cfg_17 = auth_7;\n          end\n      end\n\n   end\nendcase",
+    "assertion": "property name; ( data_status_register_status_4 ) == ( 7'bx1x01x0 ) &&  (  clk_10  != rx_8 ) |=> rx_18 == err_10 && tx_8 == e…&&  (  sig_8  && reg_1 ) &&  (  reg_8  || tx_13 ) |=> rx_11 == reg_18 && chip_6 == reg_18 && cfg_17 == auth_7 ;endproperty "
+  },
+  {
+    "code": "case ( ready_register_4 ) \n   5'b011x1 : begin\n\n      if (  hw_12  || chip_119  != chip_10  || auth_20 ) begin \n          hw_3 = tx_6;\n          clk_14 = auth_7;\n          if ( fsm_7  != reg_15  || err_13 ) begin\n               rx_15 = rst_20;\n               chip_5 = data_16;\n          end\n      end\n\n   end\n   default : begin \n      if (  cfg_9  && hw_173 ) begin \n          tx_9 = auth_6;\n          sig_6 = hw_16;\n          if ( fsm_17  || data_13  && sig_5  != rx_17 ) begin\n               sig_19 = clk_15;\n               auth_4 = sig_19;\n          end\n      end\n\n   end\nendcase",
+    "assertion": "property name; ( ready_register_4 ) == ( 5'b011x1 ) &&  (  hw_12  || chip_119  != chip_10  || auth_20 ) |=> hw_3 == tx_6 && clk_14 == auth_7 ;endproperty property name; ( ready_register_4 ) == ( 5'b011x1 ) &&  (  hw_12  || chip_119  != chip_10  || auth_20 ) &&  (  fsm_7  != reg_15  || err_13 ) |=> rx_15 == rst_20 && chip_5 == data_16 ;endproperty  property name;  ( ready_register_4 ) != 5'b011x1 &&  (  cfg_9  && hw_173 ) |=> tx_9 == auth_6 && sig_6 == hw_16 ;endproperty  property name;  ( ready_register_4 ) != 5'b011x1 &&  (  cfg_9  && hw_173 ) &&  (  fsm_17  || data_13  && sig_5  != rx_17 ) |=> sig_19 == clk_15 && auth_4 == sig_19 ;endproperty "
+  },
+  {
+    "code": "case ( status_flag_13 ) \n   7'b0110x00 : begin\n\n      if (  reg_123  != core_126  && err_120 ) begin \n          rx_3 = err_2;\n          auth_8 = data_20;\n          fsm_16 = reg_14;\n          if ( err_13 ) begin\n               auth_14 = cfg_5;\n               auth_20 = hw_7;\n               hw_10 = sig_18;\n          end\n      end\n\n   end\n   default : begin \n      if (  rst_8 ) begin \n          rst_18 = rst_13;\n          hw_1 = auth_20;\n          clk_2 = data_15;\n          if ( fsm_16  && hw_9 ) begin\n               auth_12 = err_12;\n               clk_14 = rx_6;\n               cfg_3 = sig_17;\n          end\n      end\n\n   end\nendcase",
+    "assertion": "property name; ( status_flag_13 ) == ( 7'b0110x00 ) &&  (  reg_123  != core_126  && err_120 ) |=> rx_3 == err_2 && auth_8 == data_20 && fsm_16 == reg_14 ;endproperty property name; ( status_flag_13 ) == ( 7'b0110x00 ) &&  (  reg_123  != core_126  && err_120 ) &&  (  err_13 ) |=> auth_14 == cfg_5 && auth_20 == hw_7 && hw_10 == sig_18 ;endproperty  property name;  ( status_flag_13 ) != 7'b0110x00 &&  (  rst_8 ) |=> rst_18 == rst_13 && hw_1 == auth_20 && clk_2 == data_15 ;endproperty  property name;  ( status_flag_13 ) != 7'b0110x00 &&  (  rst_8 ) &&  (  fsm_16  && hw_9 ) |=> auth_12 == err_12 && clk_14 == rx_6 && cfg_3 == sig_17 ;endproperty "
+  },
+  {
+    "code": "case ( flag_control_status_13 ) \n   6'bx01x1x : begin\n\n      if (  rx_6  && auth_1  != fsm_15 ) begin \n          hw_10 = fsm_19;\n          hw_18 = err_13;\n          if ( core_19 ) begin\n               reg_1 = tx_3;\n               core_1 = cfg_3;\n          end\n      end\n\n   end\n   default : begin \n      if (  reg_4  || sig_9 ) begin \n          auth_19 = tx_7;\n          hw_18 = cfg_11;\n          if ( tx_1  || tx_10 ) begin\n               chip_2 = hw_2;\n               sig_4 = tx_16;\n          end\n      end\n\n   end\nendcase",
+    "assertion": "property name; ( flag_control_status_13 ) == ( 6'bx01x1x ) &&  (  rx_6  && auth_1  != fsm_15 ) |=> hw_10 == fsm_19 && hw_18 == err_13 ;endproperty property name; ( flag_control_status_13 ) == ( 6'bx01x1x ) &&  (  rx_6  && auth_1  != fsm_15 ) &&  (  core_19 ) |=> reg_1 == tx_3 && core_1 == cfg_3 ;endproperty  property name;  ( flag_control_status_13 ) != 6'bx01x1x &&  (  reg_4  || sig_9 ) |=> auth_19 == tx_7 && hw_18 == cfg_11 ;endproperty  property name;  ( flag_control_status_13 ) != 6'bx01x1x &&  (  reg_4  || sig_9 ) &&  (  tx_1  || tx_10 ) |=> chip_2 == hw_2 && sig_4 == tx_16 ;endproperty "
+  }
+]
+
+
+}

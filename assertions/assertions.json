@@ -1,0 +1,146 @@
+[
+  {
+    "description": "Explains the definition, purpose, and execution semantics of SystemVerilog immediate assertions, including how they behave in simulation and how they differ from concurrent assertions.",
+    "metadata": {
+      "task_id": "SV_IMM_01",
+      "section_id": "16.3.1",
+      "page": 364,
+      "title": "Immediate Assertions Overview",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["16.2", "16.4", "20.12"],
+      "content": "Immediate assertions are procedural statements executed at simulation time when reached within procedural code. They test a nontemporal Boolean expression, equivalent to an if-statement condition. If the expression evaluates to 0, X, or Z, the assertion fails; otherwise, it passes. Immediate assertions follow event-based simulation semantics and are executed in the Active region of simulation. They differ from concurrent assertions, which follow clock-based semantics. Immediate assertions can be placed anywhere procedural statements are valid, and their execution can be controlled with assertion control system tasks such as $asserton, $assertoff, and $assertkill (see section 20.12)."
+    }
+  },
+  {
+    "description": "Provides the syntax and grammar for immediate assertions, including simple and deferred variants.",
+    "metadata": {
+      "task_id": "SV_IMM_02",
+      "section_id": "16.3.2",
+      "page": 365,
+      "title": "Immediate Assertion Syntax",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": [],
+      "content": "<immediate_assertion_statement> ::= \n      <simple_immediate_assertion_statement>\n    | <deferred_immediate_assertion_statement>\n\n<simple_immediate_assertion_statement> ::= \n      'assert' <statement_or_null>\n    | 'assume' <statement_or_null>\n    | 'cover'  <statement_or_null>\n\n<deferred_immediate_assertion_statement> ::= \n      'assert' '#' '0' <statement_or_null>\n    | 'assert' 'final' <statement_or_null>\n    | 'assume' '#' '0' <statement_or_null>\n    | 'assume' 'final' <statement_or_null>\n    | 'cover'  '#' '0' <statement_or_null>\n    | 'cover'  'final' <statement_or_null>    \n\n<statement_or_null> ::= \n      <statement>\n    | ';'\n\n<statement> ::= \n      <blocking_assignment>\n    | <nonblocking_assignment>\n    | <procedural_timing_control_statement>\n    | <conditional_statement>\n    | <case_statement>\n    | <loop_statement>\n    | <jump_statement>\n    | <seq_block>\n    | <par_block>\n    | <disable_statement>\n    | <event_trigger>\n    | <wait_statement>\n    | <procedural_assertion_statement>\n    | <procedural_continuous_assignment>\n    | <procedural_force_release_statement>\n    | <system_task_enable>\n    | <task_enable>\n    | <let_statement>\n    | <assertion_action_block>\n\n<assertion_action_block> ::= \n      'begin' <statement_or_null> [ 'else' <statement_or_null> ] 'end'\n    | <statement_or_null> [ 'else' <statement_or_null> ]"
+    }
+  },
+  {
+    "description": "Details how immediate assertions are evaluated, including pass and fail conditions, default behaviors, and when the assertion executes.",
+    "metadata": {
+      "task_id": "SV_IMM_03",
+      "section_id": "16.3.3",
+      "page": 366,
+      "title": "Immediate Assertion Semantics",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["20.12"],
+      "content": "An immediate assert statement specifies that its Boolean expression must hold. If false and no else clause is specified, the tool shall by default invoke $error unless suppressed via $assertcontrol (FailOff). Pass and fail actions are defined by the action_block. The pass statement executes when the expression is true; the fail statement executes when it is false. Both may be omitted. The expression is evaluated when the procedural control reaches the assertion. The action_block executes immediately after the evaluation."
+    }
+  },
+  {
+    "description": "Lists the severity system tasks used in immediate assertions like $fatal, $error, $warning, and $info, and explains their usage.",
+    "metadata": {
+      "task_id": "SV_IMM_04",
+      "section_id": "16.3.4",
+      "page": 366,
+      "title": "Severity System Tasks for Immediate Assertions",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["20.10", "20.12"],
+      "content": "When an immediate assertion fails, severity system tasks determine the reporting behavior: $fatal (fatal error, stops simulation), $error (runtime error), $warning (non-fatal warning), and $info (informational message). Tools shall provide consistent messages whether these are used in pass or fail clauses. Example: assert_f: assert(f) $info('passed'); else $error('failed');. These tasks can also be invoked in delayed or conditional fail statements to report failure with customized timestamps using $time."
+    }
+  },
+  {
+    "description": "Describes how pass and fail actions work in immediate assertion action blocks, including examples and default $error behavior.",
+    "metadata": {
+      "task_id": "SV_IMM_05",
+      "section_id": "16.3.5",
+      "page": 367,
+      "title": "Action Block Behavior and Examples",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["20.12"],
+      "content": "The action_block executes procedural code upon assertion success or failure. It can contain statements such as counters, event triggers, or assignments. Example: assert (y == 0) else flag = 1;. The fail statement can trigger events or execute user-defined error handling. Action blocks are executed immediately in the Active region after the expression is evaluated. Timing information can be logged using $time, and user-defined delay reporting can be implemented. Assertions without else clauses will default to $error unless disabled by $assertcontrol."
+    }
+  },
+  {
+    "description": "Introduces deferred immediate assertions, their purpose in avoiding glitches, and their syntactic variants using #0 and final.",
+    "metadata": {
+      "task_id": "SV_DEF_01",
+      "section_id": "16.4.1",
+      "page": 368,
+      "title": "Deferred Immediate Assertions Overview",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["16.3", "4.4.2.9"],
+      "content": "Deferred immediate assertions are a subtype of immediate assertions used to prevent spurious failures caused by signal glitches. They differ from simple immediate assertions by deferring action execution until later in the simulation time step. Two forms exist: observed deferred (#0) and final deferred (final). Syntax: assert #0 (expression) action_block or assert final (expression) action_block. Deferred assertions restrict action_blocks to a single subroutine call and can appear as procedural or static statements."
+    }
+  },
+  {
+    "description": "Presents the grammar and syntax rules for deferred immediate assertions, including constraints on subroutine calls and timing semantics.",
+    "metadata": {
+      "task_id": "SV_DEF_02",
+      "section_id": "16.4.2",
+      "page": 368,
+      "title": "Deferred Assertion Syntax and Rules",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["A.6.10", "4.4.2.9"],
+      "content": "Syntax (from Annex A): deferred_immediate_assert_statement ::= assert #0 (expression) action_block | assert final (expression) action_block. Deferred assertions schedule their action_block later in the current time step: observed deferred assertions in the Reactive region, final deferred assertions in the Postponed region. Action blocks must contain a single subroutine call (e.g., task, void function, or system task). Arguments passed by value are evaluated immediately; ref arguments are resolved in their respective regions. These assertions may also appear as module_common_items (see 16.4.3)."
+    }
+  },
+  {
+    "description": "Explains how deferred assertion reports are queued and executed, covering observed and final deferred assertion reporting mechanisms.",
+    "metadata": {
+      "task_id": "SV_DEF_03",
+      "section_id": "16.4.3",
+      "page": 369,
+      "title": "Deferred Assertion Reporting",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["16.4.2"],
+      "content": "Deferred assertions maintain a report queue per process. When a deferred assertion fails, its reporting action is queued. Observed deferred assertions mature in the Observed region, while final deferred assertions mature in the Postponed region. At maturation, the subroutine or $error is executed, and the report is cleared. If a flush point occurs before maturation, the queued report is discarded. This mechanism prevents false reporting caused by transient glitches within a time step."
+    }
+  },
+  {
+    "description": "Defines flush points for deferred assertions, listing conditions that trigger queue clearing and examples of usage with always_comb.",
+    "metadata": {
+      "task_id": "SV_DEF_04",
+      "section_id": "16.4.4",
+      "page": 370,
+      "title": "Deferred Assertion Flush Points",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["16.4.3"],
+      "content": "A process reaches a deferred assertion flush point when: (1) the process resumes after being suspended on an event control or wait statement; (2) an always_comb or always_latch process resumes due to input signal changes; (3) the process's outermost scope is disabled. At these points, the deferred report queue is cleared. Example: using assert #0 (a==b) avoids false reports during transient combinational signal changes. Flush points ensure only stable evaluations produce reports."
+    }
+  },
+  {
+    "description": "Describes static deferred assertions, which are used outside procedural code and behave as if enclosed in an implicit always_comb block.",
+    "metadata": {
+      "task_id": "SV_DEF_05",
+      "section_id": "16.4.3",
+      "page": 372,
+      "title": "Static Deferred Assertions",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["16.4.1"],
+      "content": "Deferred assertions can appear outside procedural code, known as static deferred assertions. They behave as if enclosed in an implicit always_comb block. Example: module m(input a,b); a1: assert #0 (a==b); endmodule. This is equivalent to wrapping the assertion inside always_comb begin ... end. Static deferred assertions are also applicable inside checkers (see 17.3)."
+    }
+  },
+  {
+    "description": "Outlines how deferred assertions interact with disable statements, showing how to cancel specific or process-level pending reports.",
+    "metadata": {
+      "task_id": "SV_DEF_06",
+      "section_id": "16.4.4",
+      "page": 373,
+      "title": "Disabling Deferred Assertions",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["9.6.2"],
+      "content": "Deferred assertions can be disabled explicitly using disable statements. Disabling a specific deferred assertion cancels pending reports. Disabling an entire procedural scope flushes all pending reports in its queue. Example: disable a1; cancels pending failure reports of assertion a1. Another example shows disable b2; flushing all reports for process b2. Disabling inner scopes or tasks does not trigger a flush."
+    }
+  },
+  {
+    "description": "Explains how deferred assertions behave in multi-process environments where functions are called by multiple processes with independent queues.",
+    "metadata": {
+      "task_id": "SV_DEF_07",
+      "section_id": "16.4.5",
+      "page": 374,
+      "title": "Deferred Assertions and Multiple Processes",
+      "document": "SystemVerilog_IEEE_1800-2017",
+      "references": ["16.4.1", "16.4.4"],
+      "content": "Deferred assertions are bound to the process in which they execute. If a function containing a deferred assertion is called by multiple processes, each maintains an independent assertion report queue. Failures and flushes occur separately per process. Example: if two always_comb blocks call a function containing assert #0 (a==b), each will queue and report assertion failures independently, preserving process-local semantics."
+    }
+  }
+]

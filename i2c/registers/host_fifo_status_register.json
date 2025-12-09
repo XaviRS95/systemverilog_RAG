@@ -1,0 +1,45 @@
+{
+  "description": "Host mode FIFO status register. Indicates the current fill levels of the RX and FMT FIFOs.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "core_status",
+    "title": "I2C HOST_FIFO_STATUS Register",
+    "content": {
+      "name": "HOST_FIFO_STATUS",
+      "offset": "0x2c",
+      "reset_default": "0x0",
+      "reset_mask": "0xfff0fff",
+      "fields": [
+                {
+          "bits": "31:28",
+          "name": "Reserved",
+          "type": "",
+          "reset": "",
+          "description": "Reserved"
+        },
+        {
+          "bits": "27:16",
+          "name": "RXLVL",
+          "type": "ro",
+          "reset": "x",
+          "description": "Current fill level of RX FIFO"
+        },
+        {
+          "bits": "15:12",
+          "name": "Reserved",
+          "type": "",
+          "reset": "",
+          "description": "Reserved"
+        },
+        {
+          "bits": "11:0",
+          "name": "FMTLVL",
+          "type": "ro",
+          "reset": "x",
+          "description": "Current fill level of FMT FIFO"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "description": "Interrupt State Register. Indicates current interrupt conditions within the I2C module. Some bits are level-sensitive (reflecting real-time status), while others are write-one-to-clear (rw1c) events that latch until explicitly cleared by software.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "core_control",
+    "title": "I2C INTR_STATE Register",
+    "content": {
+      "name": "INTR_STATE",
+      "offset": "0x0",
+      "reset_default": "0x0",
+      "reset_mask": "0x7fff",
+      "fields": [
+        {
+          "bit": 0,
+          "name": "fmt_threshold",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Host mode interrupt: asserted whilst the FMT FIFO level is below the low threshold. This is a level status interrupt."
+        },
+        {
+          "bit": 1,
+          "name": "rx_threshold",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Host mode interrupt: asserted whilst the RX FIFO level is above the high threshold. This is a level status interrupt."
+        },
+        {
+          "bit": 2,
+          "name": "acq_threshold",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Target mode interrupt: asserted whilst the ACQ FIFO level is above the high threshold. This is a level status interrupt."
+        },
+        {
+          "bit": 3,
+          "name": "rx_overflow",
+          "type": "rw1c",
+          "reset": "0x0",
+          "description": "Host mode interrupt: raised if the RX FIFO has overflowed."
+        },
+        {
+          "bit": 4,
+          "name": "controller_halt",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Host mode interrupt: raised if the controller FSM is halted, such as on an unexpected NACK or lost arbitration. Cleared when CONTROLLER_EVENTS bits are cleared."
+        },
+        {
+          "bit": 5,
+          "name": "scl_interference",
+          "type": "rw1c",
+          "reset": "0x0",
+          "description": "Host mode interrupt: raised if the SCL line drops early (not supported without clock synchronization)."
+        },
+        {
+          "bit": 6,
+          "name": "sda_interference",
+          "type": "rw1c",
+          "reset": "0x0",
+          "description": "Host mode interrupt: raised if the SDA line goes low when the host is trying to assert high."
+        },
+        {
+          "bit": 7,
+          "name": "stretch_timeout",
+          "type": "rw1c",
+          "reset": "0x0",
+          "description": "Host mode interrupt: raised if the target stretches the clock beyond the allowed timeout period."
+        },
+        {
+          "bit": 8,
+          "name": "sda_unstable",
+          "type": "rw1c",
+          "reset": "0x0",
+          "description": "Host mode interrupt: raised if the target does not assert a constant value of SDA during transmission."
+        },
+        {
+          "bit": 9,
+          "name": "cmd_complete",
+          "type": "rw1c",
+          "reset": "0x0",
+          "description": "Host and target mode interrupt. In host mode, raised if the host issues a repeated START or STOP. In target mode, raised if the external host issues a STOP or repeated START."
+        },
+        {
+          "bit": 10,
+          "name": "tx_stretch",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Target mode interrupt: raised if the target is stretching clocks for a read command. This is a level status interrupt."
+        },
+        {
+          "bit": 11,
+          "name": "tx_threshold",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Target mode interrupt: asserted whilst the TX FIFO level is below the low threshold. This is a level status interrupt."
+        },
+        {
+          "bit": 12,
+          "name": "acq_stretch",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Target mode interrupt: raised if the target is stretching clocks due to full ACQ FIFO or zero count in TARGET_ACK_CTRL.NBYTES (if enabled). This is a level status interrupt."
+        },
+        {
+          "bit": 13,
+          "name": "unexp_stop",
+          "type": "rw1c",
+          "reset": "0x0",
+          "description": "Target mode interrupt: raised if STOP is received without a preceding NACK during an external host read."
+        },
+        {
+          "bit": 14,
+          "name": "host_timeout",
+          "type": "rw1c",
+          "reset": "0x0",
+          "description": "Target mode interrupt: raised if the host stops sending the clock during an ongoing transaction."
+        },
+        {
+          "bits": "31:15",
+          "name": "Reserved",
+          "type": "reserved",
+          "description": "Reserved bits for future use."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "!if": [
+  {
+    "code": "case ( valid_input_8 ) \n   3'bxxx : begin\n     chip_18 = err_15\n     reg_2 <= fsm_12\n     fsm_11 = clk_4;\n   end\n   default : begin \n     auth_8 = sig_7\n     clk_20 <= data_1\n     chip_7 = core_14;\n   end\nendcase",
+    "assertion": "property name; @(posedge clk_signal_10) ( valid_input_8 ) == ( 3'bxxx ) |-> chip_18 == err_15 && reg_2 == fsm_12 && fsm_11 =…e clk_signal_10) ( valid_input_8 ) != 3'bxxx  |-> auth_8 == sig_7 && clk_20 == data_1 && chip_7 == core_14; endproperty \n "
+  },
+    {
+    "code": "case ( flag_control_status_13 ) \n   7'b1101x10 : begin\n     fsm_15 <= clk_5\n     sig_10 <= sig_5\n     rst_10 <= rst_18;\n   end\n   6'b0010xx : begin\n     cfg_7 = rst_14\n     hw_18 = auth_1\n     tx_2 = reg_8;\n   end\n   4'h5 : begin\n     sig_13 = sig_1\n     err_3 = sig_6\n     clk_14 <= err_15;\n   end\n   default : begin \n     auth_8 = rx_15\n     fsm_9 = tx_2\n     rst_9 <= auth_3;\n   end\nendcase",
+    "assertion": "property name; @(negedge clk_reset_5) ( flag_control_status_13 ) == ( 7'b1101x10 ) |-> fsm_15 == clk_5 && sig_10 == sig_5 &&…e clk_reset_5) ( flag_control_status_13 ) != 4'h5  |-> auth_8 == rx_15 && fsm_9 == tx_2 && rst_9 == auth_3; endproperty \n "
+  },
+  {
+    "code": "case ( busy_signal_8 ) \n   6'b100010 : begin\n     sig_14 <= core_4\n     reg_10 = data_3\n     hw_15 = auth_19;\n   end\n …7 <= err_19;\n   end\n   default : begin \n     rx_9 <= rx_10\n     auth_7 <= sig_5\n     rst_1 <= fsm_10;\n   end\nendcase",
+    "assertion": "property name; @(posedge bus_clock_20) ( busy_signal_8 ) == ( 6'b100010 ) |-> sig_14 == core_4 && reg_10 == data_3 && hw_15 …(posedge bus_clock_20) ( busy_signal_8 ) != 7'h42  |-> rx_9 == rx_10 && auth_7 == sig_5 && rst_1 == fsm_10; endproperty \n "
+  },
+  {
+    "code": "case ( enable_17 ) \n   err_1 : begin\n     clk_18 = clk_19\n     rst_6 <= auth_19\n     rst_10 = auth_6;\n   end\n   5'bx0x00 : begin\n     hw_13 = hw_15\n     chip_3 <= err_8\n     rst_8 = data_19;\n   end\n   6'bxx1x0x : begin\n     chip_14 <= rx_12\n     cfg_17 = err_9\n     data_2 = hw_8;\n   end\n   default : begin \n     chip_8 <= chip_7\n     sig_5 = hw_13\n     sig_16 = err_16;\n   end\nendcase",
+    "assertion": "property name; @(posedge clk_osc_2) ( enable_17 ) == ( err_1 ) |-> clk_18 == clk_19 && rst_6 == auth_19 && rst_10 == auth_6 ; endproperty \n property name; @(posedge clk_osc_2) ( enable_17 ) == ( 5'bx0x00 ) |-> hw_13 == hw_15 && chip_3 == err_8 && rst_8 == data_19 ; endproperty \n property name; @(posedge clk_osc_2) ( enable_17 ) == ( 6'bxx1x0x ) |-> chip_14 == rx_12 && cfg_17 == err_9 && data_2 == hw_8 ; endproperty \n property name; ( enable_17 ) != err_1 && ( enable_17 ) != 5'bx0x00 && @(posedge clk_osc_2) ( enable_17 ) != 6'bxx1x0x  |-> chip_8 == chip_7 && sig_5 == hw_13 && sig_16 == err_16; endproperty \n "
+  },
+  {
+    "code": "case ( data_control_9 ) \n   7'b10xxx0x : begin\n     sig_19 <= err_10\n     core_2 = sig_12\n     reg_16 = auth_13;\n   end\n   7'b0011000 : begin\n     reg_13 <= chip_4\n     rx_20 = fsm_11\n     err_3 = tx_20;\n   end\n   7'bx00x0x0 : begin\n     fsm_5 = hw_16\n     reg_12 = core_6\n     data_19 = hw_5;\n   end\n   default : begin \n     fsm_4 = tx_1\n     core_12 = clk_2\n     tx_1 <= rx_13;\n   end\nendcase",
+    "assertion": "property name; @(posedge mem_clock_13) ( data_control_9 ) == ( 7'b10xxx0x ) |-> sig_19 == err_10 && core_2 == sig_12 && reg_…dge mem_clock_13) ( data_control_9 ) != 7'bx00x0x0  |-> fsm_4 == tx_1 && core_12 == clk_2 && tx_1 == rx_13; endproperty \n "
+  }
+],
+  "if": [
+  {
+    "code": "case ( interrupt_flag_3 ) \n   6'b00x101 : begin\n      if (  reg_204  || reg_2020  || tx_206  && chip_206 ) begin \n          tx_8 <= fsm_14;\n          rx_18 <= fsm_19;\n          hw_1 <= chip_18;\n          if ( reg_2  != hw_1 ) begin\n               rst_2 <= err_5;\n               cfg_19 <= auth_16;\n               clk_12 = rx_20;\n          end\n      end\n   end\n   default : begin \n      if (  auth_10 ) begin \n          cfg_13 = auth_5;\n          data_5 = data_17;\n          hw_18 <= fsm_14;\n          if ( rst_1  || sig_11  && data_16 ) begin\n               err_3 <= chip_15;\n               data_3 = err_3;\n               sig_10 <= tx_2;\n          end\n      end\n   end\nendcase",
+    "assertion": "property name; @(posedge bus_clock_19) ( interrupt_flag_3 ) == ( 6'b00x101 ) &&  (  reg_204  || reg_2020  || tx_206  && chip… (  auth_10 ) &&  (  rst_1  || sig_11  && data_16 ) |-> err_3 == chip_15 && data_3 == err_3 && sig_10 == tx_2 ;endproperty "
+  },
+    {
+    "code": "case ( status_output_buffer_11 ) \n   6'bx11100 : begin\n      if (  clk_18  && reg_11 ) begin \n          chip_7 = auth_7;\n          sig_1 <= auth_10;\n          if ( fsm_1  || clk_11 ) begin\n               rst_19 = tx_8;\n               err_20 <= rst_14;\n          end\n      end\n   end\n   default : begin \n      if (  cfg_20  && sig_9  && tx_20  != err_17 ) begin \n          clk_16 = tx_9;\n          chip_18 = clk_4;\n          if ( clk_16  && hw_190 ) begin\n               tx_13 = data_4;\n               auth_19 = cfg_2;\n          end\n      end\n   end\nendcase",
+    "assertion":"property name; @(negedge core_clock_2) ( status_output_buffer_11 ) == ( 6'bx11100 ) &&  (  clk_18  && reg_11 ) |-> chip_7 == auth_7 && sig_1 == auth_10 ;endproperty property name; @(negedge core_clock_2) ( status_output_buffer_11 ) == ( 6'bx11100 ) &&  (  clk_18  && reg_11 ) &&  (  fsm_1  || clk_11 ) |-> rst_19 == tx_8 && err_20 == rst_14 ;endproperty property name;  @(negedge core_clock_2) ( status_output_buffer_11 ) != 6'bx11100  &&  (  cfg_20  && sig_9  && tx_20  != err_17 ) |-> clk_16 == tx_9 && chip_18 == clk_4 ;endproperty property name;  @(negedge core_clock_2) ( status_output_buffer_11 ) != 6'bx11100  &&  (  cfg_20  && sig_9  && tx_20  != err_17 ) &&  (  clk_16  && hw_190 ) |-> tx_13 == data_4 && auth_19 == cfg_2 ;endproperty "
+  },
+  {
+    "code": "case ( address_3 ) \n   7'h37 : begin\n      if (  data_7  || reg_2 ) begin \n          fsm_9 <= hw_1;\n          tx_15 <= clk_6;\n          if ( chip_7  && data_2  && cfg_8  && rx_6 ) begin\n               cfg_10 <= rx_6;\n               err_5 <= fsm_12;\n          end\n      end\n   end\n   default : begin \n      if (  fsm_9  && rx_12 ) begin \n          reg_2 <= clk_17;\n          data_17 = hw_4;\n          if ( tx_16  && tx_14  && reg_12 ) begin\n               data_5 <= rst_16;\n               sig_11 = tx_1;\n          end\n      end\n   end\nendcase",
+    "assertion": "property name; @(posedge clock_ctrl_13) ( address_3 ) == ( 7'h37 ) &&  (  data_7  || reg_2 ) |-> fsm_9 == hw_1 && tx_15 == clk_6 ;endproperty property name; @(posedge clock_ctrl_13) ( address_3 ) == ( 7'h37 ) &&  (  data_7  || reg_2 ) &&  (  chip_7  && data_2  && cfg_8  && rx_6 ) |-> cfg_10 == rx_6 && err_5 == fsm_12 ;endproperty property name;  @(posedge clock_ctrl_13) ( address_3 ) != 7'h37  &&  (  fsm_9  && rx_12 ) |-> reg_2 == clk_17 && data_17 == hw_4 ;endproperty property name;  @(posedge clock_ctrl_13) ( address_3 ) != 7'h37  &&  (  fsm_9  && rx_12 ) &&  (  tx_16  && tx_14  && reg_12 ) |-> data_5 == rst_16 && sig_11 == tx_1 ;endproperty "
+  },
+  {
+    "code": "case ( end_address_19 ) \n   6'bx00010 : begin\n      if (  cfg_3 ) begin \n          fsm_20 = fsm_4;\n          if ( data_112 ) begin\n               err_3 <= chip_14;\n          end\n      end\n   end\n   default : begin \n      if (  cfg_8  || rst_2 ) begin \n          fsm_12 = fsm_2;\n          if ( sig_13  != reg_14  && cfg_16  != err_8 ) begin\n               core_20 <= reg_13;\n          end\n      end\n   end\nendcase",
+    "assertion": "property name; @(posedge sys_clk_6) ( end_address_19 ) == ( 6'bx00010 ) &&  (  cfg_3 ) |-> fsm_20 == fsm_4 ;endproperty prop… != 6'bx00010  &&  (  cfg_8  || rst_2 ) &&  (  sig_13  != reg_14  && cfg_16  != err_8 ) |-> core_20 == reg_13 ;endproperty "
+  },
+  {
+    "code": "case ( write_complete_3 ) \n   6'b0x0x1x : begin\n      if (  auth_16  != chip_7  || cfg_5 ) begin \n          cfg_18 = sig_1;\n          if ( data_3  || clk_12 ) begin\n               clk_6 = cfg_9;\n          end\n      end\n   end\n   default : begin \n      if (  auth_6 ) begin \n          err_13 <= clk_18;\n          if ( err_2  != data_17 ) begin\n               rx_12 = auth_4;\n          end\n      end\n   end\nendcase",
+    "assertion": "property name; @(negedge clk_in_3) ( write_complete_3 ) == ( 6'b0x0x1x ) &&  (  auth_16  != chip_7  || cfg_5 ) |-> cfg_18 == sig_1 ;endproperty property name; @(negedge clk_in_3) ( write_complete_3 ) == ( 6'b0x0x1x ) &&  (  auth_16  != chip_7  || cfg_5 ) &&  (  data_3  || clk_12 ) |-> clk_6 == cfg_9 ;endproperty property name;  @(negedge clk_in_3) ( write_complete_3 ) != 6'b0x0x1x  &&  (  auth_6 ) |-> err_13 == clk_18 ;endproperty property name;  @(negedge clk_in_3) ( write_complete_3 ) != 6'b0x0x1x  &&  (  auth_6 ) &&  (  err_2  != data_17 ) |-> rx_12 == auth_4 ;endproperty "
+  }
+]
+
+}

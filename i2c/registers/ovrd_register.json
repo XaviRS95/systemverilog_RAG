@@ -1,0 +1,45 @@
+{
+  "description": "I2C Override Control Register. Allows manual control of SDA and SCL lines for testing or special operations.",
+  "metadata": {
+    "source": "OpenTitan I2C specification",
+    "module_name": "i2c",
+    "importance": "core_control",
+    "title": "I2C OVRD Register",
+    "content": {
+      "name": "OVRD",
+      "offset": "0x34",
+      "reset_default": "0x0",
+      "reset_mask": "0x7",
+      "fields": [
+        {
+          "bits": "31:3",
+          "name": "Reserved",
+          "type": "",
+          "reset": "",
+          "description": "Reserved"
+        },
+        {
+          "bits": "2",
+          "name": "SDAVAL",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Value for SDA Override. Set to 0 to drive TX Low, and set to 1 for high-Z"
+        },
+        {
+          "bits": "1",
+          "name": "SCLVAL",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Value for SCL Override. Set to 0 to drive TX Low, and set to 1 for high-Z"
+        },
+        {
+          "bits": "0",
+          "name": "TXOVRDEN",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Override the SDA and SCL TX signals."
+        },
+      ]
+    }
+  }
+}
